@@ -49,15 +49,15 @@ If you are sharing a half dozen donuts, order two different bobas and pass them 
 
 ## Quick FAQ
 
-\*\*What boba drinks does Ugly Donuts have?\*\* Six: Brown Sugar Boba, Brown Sugar Oreo Boba, Taro Cloud Boba, Matcha Latte Boba, Tropical Bloom Boba and Strawberry Mango Boba.
+**What boba drinks does Ugly Donuts have?** Six: Brown Sugar Boba, Brown Sugar Oreo Boba, Taro Cloud Boba, Matcha Latte Boba, Tropical Bloom Boba and Strawberry Mango Boba.
 
-\*\*What is the best boba for a first timer?\*\* Brown Sugar Boba. It is the classic, sweet and mellow, and it pairs with any corn dog.
+**What is the best boba for a first timer?** Brown Sugar Boba. It is the classic, sweet and mellow, and it pairs with any corn dog.
 
-\*\*Which boba goes best with a spicy corn dog?\*\* Tropical Bloom Boba. The mango and passion fruit with jasmine tea sits well next to the heat of a Hot Cheetos or Buldak Corn Dog.
+**Which boba goes best with a spicy corn dog?** Tropical Bloom Boba. The mango and passion fruit with jasmine tea sits well next to the heat of a Hot Cheetos or Buldak Corn Dog.
 
-\*\*Is there a fruity boba without milk?\*\* The fruity picks, Tropical Bloom Boba and Strawberry Mango Boba, are built on jasmine tea with real fruit syrup, so they drink lighter than the creamy milk boba drinks.
+**Is there a fruity boba without milk?** The fruity picks, Tropical Bloom Boba and Strawberry Mango Boba, are built on jasmine tea with real fruit syrup, so they drink lighter than the creamy milk boba drinks.
 
-\*\*Can I order boba with donuts too?\*\* Yes. Boba pairs well with filled donuts, and ordering one creamy and one fruity boba covers a shared box of donuts.
+**Can I order boba with donuts too?** Yes. Boba pairs well with filled donuts, and ordering one creamy and one fruity boba covers a shared box of donuts.
 
 ## Want to bring Ugly Donuts & Corn Dogs to your city?
 
