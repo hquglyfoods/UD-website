@@ -380,10 +380,6 @@ nav.nav .nav-order-mobile{display:none !important}
 .hero-cine{position:relative;isolation:isolate;min-height:100svh;overflow:hidden;background:#050810}
 .hero-art,.hero-art img,.hero-cine-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero-art img{object-fit:cover;object-position:center bottom}
-/* The hero dips to the reel's own black on the way out and the reel fades up from
-   it, so the join between the two shots reads as a dissolve, not a seam. */
-.hero-cine::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,16,0),var(--bg-black))}
-.hero-cine-dip{position:absolute;inset:0;z-index:5;background:var(--bg-black);opacity:0;pointer-events:none}
 .hero-cine-inner{position:relative;z-index:2;padding:108px 24px 32px}
 .hero-cine-inner .container{max-width:none;padding:0}
 .hero-cine .hero-text{margin:0;text-align:left}
@@ -392,10 +388,10 @@ nav.nav .nav-order-mobile{display:none !important}
 .hero-cine h1{font-family:var(--serif);font-weight:400;color:#fff;margin:0;font-size:clamp(47px,14vw,62px);line-height:.96;letter-spacing:-.015em}
 .hero-cine h1 .serif-italic{color:var(--orange-on-dark)}
 .hero-cine .hero-sub{color:var(--text-light-soft);font-size:16px;max-width:320px;margin:15px 0 17px;line-height:1.6}
-.hero-cine .btn{min-height:48px;padding-inline:20px}
+.hero-cine .btn{min-height:52px;padding-inline:20px}
 .hero-cine .btn-outline{border:1px solid rgba(255,255,255,0.4);color:#fff;background:none}
 .hero-cine .btn-outline:hover{background:rgba(255,255,255,0.1)}
-.cine-cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:9.5px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.7)}
+.cine-cue{position:absolute;left:clamp(32px,5.5vw,112px);bottom:132px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:9.5px;letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.7)}
 .cine-cue i{display:block;width:1px;height:44px;background:linear-gradient(rgba(255,255,255,0.7),transparent);animation:cineCue 2.1s var(--ease) infinite}
 @keyframes cineCue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -425,7 +421,6 @@ nav.nav .nav-order-mobile{display:none !important}
 
 /* Mobile reel composition. */
 @media(max-width:700px){
-  .hero-cine::after{display:none}
   .cine-cue{display:none}
   .reel-shot{inset:0 0 auto 0;height:54%}
   .reel-shot.on :is(img,canvas,video){transform:scale(1.07)}
@@ -439,7 +434,6 @@ nav.nav .nav-order-mobile{display:none !important}
 
 /* Motion is decoration; with it turned off the reel becomes three stacked shots. */
 @media(prefers-reduced-motion:reduce){
-  .hero-cine-dip{display:none}
   .reel-stage{position:static;height:auto}
   .reel-shot{position:relative;opacity:1;height:60svh}
   .reel-shot :is(img,canvas,video){transform:none}
@@ -523,18 +517,21 @@ nav.nav .nav-order-mobile{display:none !important}
 @media(max-width:700px){ .reel-shot canvas.sun{object-position:78% 60%} }
 
 
-@media (min-width:600px) and (max-width: 799.98px){
-  .hero-cine-veil{background:linear-gradient(90deg,#050810f7 400px,#05081000 650px);mask-image:linear-gradient(#000 340px,transparent 410px)}
+@media (max-width: 799.98px){
+  .hero-cine{display:flex;flex-direction:column;min-height:0}
+  .hero-cine-inner{order:-1;width:min(100%,480px);margin-inline:auto;padding:84px 24px 16px;background:#050810}
+  .hero-cine h1{font-size:clamp(40px,10vw,62px)}
+  .hero-cine .hero-sub{max-width:42ch;margin:10px 0 12px;line-height:1.4}
+  /* Keep the full product group above the consent bar on first load. */
+  .hero-art{position:relative;width:min(100%,clamp(290px,calc((100svh - 436px) / 1.12),480px));height:auto;aspect-ratio:1 / 1.12;margin-inline:auto}
+  .hero-cine-veil,.cine-cue{display:none}
 }
 @media (min-width:800px){
-  .hero-art img{object-position:right bottom}
-  .hero-cine-inner{padding:168px clamp(48px,7vw,112px) 48px}
-  .hero-cine h1{font-size:clamp(64px,7vw,108px)}
-  .hero-cine .hero-sub{font-size:18px;max-width:390px;margin:23px 0 26px}
-  .hero-cine-veil{background:linear-gradient(90deg,#050810f0 0%,#050810e8 34%,#05081000 68%)}
-}
-@media (min-width:1200px) and (min-aspect-ratio:8/5){
-  .hero-cine-veil{background:linear-gradient(90deg,#050810f0 0%,#050810e8 23%,#05081000 30%)}
+  .hero-art img{object-fit:contain;object-position:right center}
+  .hero-cine-inner{width:38%;padding:clamp(112px,11.7vw,168px) 0 100px clamp(32px,5.5vw,112px)}
+  .hero-cine h1{font-size:clamp(38px,5.4vw,104px)}
+  .hero-cine .hero-sub{font-size:clamp(15px,1.4vw,18px);max-width:390px;margin:23px 0 26px}
+  .hero-cine-veil{background:linear-gradient(90deg,#050810f0 0%,#050810e8 23%,#05081000 38%)}
 }
 .nav .nav-link,.nav .nav-more-link,.nav .nav-cta,nav.nav .nav-order-mobile{min-width:44px;min-height:44px;align-items:center}
 .nav .nav-link,.nav .nav-more-link{display:inline-flex}
@@ -633,7 +630,6 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     <img src="/images/hero-v2/portrait-390.webp" srcset="/images/hero-v2/portrait-390.webp 390w, /images/hero-v2/portrait-585.webp 585w, /images/hero-v2/portrait-756.webp 756w" sizes="100vw" width="390" height="693" alt="A Hot Cheetos Korean corn dog, a cut Nutella Strawberry donut and a Midnight Lemonade" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-cine-veil"></div>
-  <div class="hero-cine-dip" id="heroDip"></div>
   <div class="hero-cine-inner">
     <div class="container">
       <div class="hero-text">
@@ -1193,10 +1189,9 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 /* ---------- scroll cinema (2026-08-11) ---------- */
 (function(){
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var dip = document.getElementById('heroDip');
   var reel = document.getElementById('reel');
   var reelIn = document.getElementById('reelIn');
-  if (!reel || !dip) return;
+  if (!reel || !reelIn) return;
   var shots = reel.querySelectorAll('.reel-shot');
   var lines = reel.querySelectorAll('.reel-line');
   var bars = document.querySelectorAll('#reelRail b i');
@@ -1204,7 +1199,6 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   var BEAT_SHOT = [0, 1, 2, 3], BEAT_LINE = [0, 1, 2, 3];
   var beats = BEAT_SHOT.length, active = 0, ticking = false, lit = false, wasPinned = false;
   var clamp = function(v){ return v < 0 ? 0 : v > 1 ? 1 : v; };
-  var hero = document.querySelector('.hero-cine');
   var stage = reel.querySelector('.reel-stage');
 
   /* Everything measures off the stage. Sizing the section in svh while the maths
@@ -1227,8 +1221,6 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     var y = window.scrollY || window.pageYOffset;
     var sh = stageH();
     var vh = window.innerHeight;
-
-    dip.style.opacity = clamp(y / ((hero ? hero.offsetHeight : sh) * 0.85)).toFixed(3);
 
     var pars = document.querySelectorAll('[data-par]');
     for (var i = 0; i < pars.length; i++){
