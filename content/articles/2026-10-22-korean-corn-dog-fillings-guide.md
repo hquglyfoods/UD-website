@@ -47,6 +47,6 @@ Eat it hot, straight off the stick. Give the mozzarella a few seconds to settle 
 
 ## Want to bring Korean corn dogs to your city?
 
-If you love this food as much as our guests do and want to run your own store, learn more about owning an Ugly Donuts & Corn Dogs location at [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+If you love this food as much as our guests do and want to run your own store, learn more about owning an Ugly Donuts & Corn Dogs location at [franchise.uglydonutsncorndogs.com](/franchise).
 
 Next time you are at the counter, you will know exactly which stick is yours.

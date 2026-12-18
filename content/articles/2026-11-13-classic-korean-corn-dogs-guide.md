@@ -61,4 +61,4 @@ Items vary by location, so check the menu for your nearest store before you go.
 
 ## Want to bring Ugly Donuts to your city?
 
-If you love what we do and want to share it with your community, learn more about opening an Ugly Donuts & Corn Dogs location at [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+If you love what we do and want to share it with your community, learn more about opening an Ugly Donuts & Corn Dogs location at [franchise.uglydonutsncorndogs.com](/franchise).

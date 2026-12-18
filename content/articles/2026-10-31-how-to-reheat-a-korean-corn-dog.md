@@ -55,4 +55,4 @@ Reheating can get you close, but nothing beats a corn dog straight from the frye
 
 ## Want to bring Korean corn dogs to your city?
 
-If you love serving food people get excited about, learn more about owning an Ugly Donuts & Corn Dogs store at [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+If you love serving food people get excited about, learn more about owning an Ugly Donuts & Corn Dogs store at [franchise.uglydonutsncorndogs.com](/franchise).

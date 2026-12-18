@@ -211,7 +211,7 @@ function markdownToHtml(md) {
     text = text.replace(/\*\*([^\*]+)\*\*/g, '<strong>$1</strong>');
     text = text.replace(/(?<!\*)\*([^\*\n]+)\*(?!\*)/g, '<em>$1</em>');
     text = text.replace(/_([^_\n]+)_/g, '<em>$1</em>');
-    text = text.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function (_m, t, u) { return '<a href="' + safeUrl(u) + '" target="_blank" rel="noopener noreferrer">' + t + '</a>'; });
+    text = text.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function (_m, t, u) { return '<a href="' + safeUrl(u) + '"' + (u === '/franchise' ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + t + '</a>'; });
     text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
     return text;
   }

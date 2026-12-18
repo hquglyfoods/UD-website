@@ -42,6 +42,6 @@ Toppings stick and stay crisp best on a shell that just came out of the fryer. T
 
 ## Want to bring Korean corn dogs to your city?
 
-If you love serving food people get excited about, learn more about owning an Ugly Donuts & Corn Dogs store at [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+If you love serving food people get excited about, learn more about owning an Ugly Donuts & Corn Dogs store at [franchise.uglydonutsncorndogs.com](/franchise).
 
 Next time you order, try one finish you have never had. Your new favorite might be the one that sounded strange.

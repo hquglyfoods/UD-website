@@ -48,6 +48,6 @@ If the outside is soggy, pale, or greasy, something in that chain broke: batter,
 
 ## Want to bring this standard to your city?
 
-We built the brand so operators can run the same fry-to-order process in every store. If you are exploring a franchise and care about food that still sounds crisp when it hits the counter, start here: [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+We built the brand so operators can run the same fry-to-order process in every store. If you are exploring a franchise and care about food that still sounds crisp when it hits the counter, start here: [franchise.uglydonutsncorndogs.com](/franchise).
 
 The shell is the first promise we make. Everything else follows from getting that part right.

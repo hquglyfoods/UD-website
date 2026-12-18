@@ -45,4 +45,4 @@ Sharing with friends? A half dozen box lets everyone pick their own donut flavor
 
 Seasonal items rotate, and items and prices can vary by location. Stop by American Dream in East Rutherford, Bushwick or Forest Hills in New York, or Pearland in Texas, and ask what is on the fall menu today. You can also check our full menu and order online before you visit.
 
-Interested in bringing a made to order Korean corn dog brand to your market? Learn more at [franchise.uglydonutsncorndogs.com](https://franchise.uglydonutsncorndogs.com).
+Interested in bringing a made to order Korean corn dog brand to your market? Learn more at [franchise.uglydonutsncorndogs.com](/franchise).
