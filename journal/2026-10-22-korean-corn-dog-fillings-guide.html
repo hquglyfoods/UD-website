@@ -514,7 +514,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         <a href="/catering.html" class="nav-more-link">Catering</a>
         <a href="/review" class="nav-more-link">Share Your Visit</a>
         <a href="/careers.html" class="nav-more-link">Careers</a>
-        <a href="https://franchise.uglydonutsncorndogs.com/" target="_blank" rel="noopener" class="nav-more-link">Franchise</a>
+        <a href="/franchise" class="nav-more-link">Franchise</a>
         <a href="/contact.html" class="nav-more-link">Contact</a>
       </div>
     </div>
@@ -564,7 +564,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 <h2>A quick tip for the first bite</h2>
 <p>Eat it hot, straight off the stick. Give the mozzarella a few seconds to settle so it does not burn, then go in from the top. Add a dusting of sugar and a drizzle of sauce if you like that sweet and salty mix.</p>
 <h2>Want to bring Korean corn dogs to your city?</h2>
-<p>If you love this food as much as our guests do and want to run your own store, learn more about owning an Ugly Donuts &amp; Corn Dogs location at <a href="https://franchise.uglydonutsncorndogs.com" target="_blank" rel="noopener noreferrer">franchise.uglydonutsncorndogs.com</a>.</p>
+<p>If you love this food as much as our guests do and want to run your own store, learn more about owning an Ugly Donuts &amp; Corn Dogs location at <a href="/franchise">franchise.uglydonutsncorndogs.com</a>.</p>
 <p>Next time you are at the counter, you will know exactly which stick is yours.</p>
 </div>
     </div>
@@ -605,7 +605,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
           <li><a href="/faq.html">FAQ</a></li>
           <li><a href="#" onclick="return udShowInkind(event)">inKind Rewards</a></li>
           <li><a href="/careers.html">Careers</a></li>
-          <li><a href="https://franchise.uglydonutsncorndogs.com/" target="_blank" rel="noopener">Franchise</a></li>
+          <li><a href="/franchise">Franchise</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -614,7 +614,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="https://www.instagram.com/uglydonutsncorndogs" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://www.facebook.com/uglydonutsncorndogs" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://franchise.uglydonutsncorndogs.com" target="_blank" rel="noopener">Franchise Portal</a></li>
+          <li><a href="/franchise">Franchise Portal</a></li>
         </ul>
       </div>
     </div>
@@ -748,7 +748,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       text = text.replace(/\*\*([^\*]+)\*\*/g, '<strong>$1</strong>');
       text = text.replace(/(?<!\*)\*([^\*\n]+)\*(?!\*)/g, '<em>$1</em>');
       text = text.replace(/_([^_\n]+)_/g, '<em>$1</em>');
-      text = text.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function(_m,t,u){ return '<a href="'+safeUrl(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>'; });
+      text = text.replace(/\[([^\]]+)\]\(([^\)]+)\)/g, function(_m,t,u){ return '<a href="'+safeUrl(u)+'"'+(u==='/franchise'?'':' target="_blank" rel="noopener noreferrer"')+'>'+t+'</a>'; });
       text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
       return text;
     }
