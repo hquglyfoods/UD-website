@@ -18,4 +18,4 @@ Here is what changed in our own records. Before Wevree, 2 to 3 staff changed or 
 
 Because it is all in one app, we cancelled the other staff apps we had been paying for. For stores our size, Wevree did not add a cost burden. Paying for one app instead of several is how we spend less.
 
-Every Wevree plan includes every feature. Plans are $99 a month for 6 to 10 staff and $159 a month for 16 to 20 staff, per location.
+Every Wevree plan includes every feature with no add-on fees. Wevree is Free forever for 1 location with up to 5 staff (owner excluded), or Pro at $49 a month per location for unlimited staff ($39 a month billed annually, $468 a year).
