@@ -582,9 +582,12 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     try { return JSON.parse(document.getElementById('img-ar').textContent) || {}; }
     catch(e){ return {}; }
   })();
-  function arAttr(src){
+  function arAttr(src, width){
     var v = IMG_AR[String(src == null ? '' : src).split(/[?#]/)[0]];
-    return v ? ' style="aspect-ratio:' + v + '"' : '';
+    if(!v) return '';
+    var dims = v.split('/');
+    return ' width="' + dims[0] + '" height="' + dims[1] + '"' +
+      responsive(imgUrl(src, width), '(max-width: 800px) 100vw, 600px');
   }
   // Netlify's image CDN resizes and re-encodes on the fly, so a 2 MB CMS upload
   // reaches a phone as ~100 KB. Mirrors imgUrl() in build-index.js: keep identical.
@@ -656,7 +659,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
                    : d.state === 'TX' ? 'Texas'
                    : d.state === 'NJ' ? 'New Jersey' : (d.state||''));
         var url = d.maps_url || ('https://www.google.com/maps/search/Ugly+Donuts+Corn+Dogs+' + encodeURIComponent((d.name||'') + ' ' + (d.city||'')));
-        var photo = d.photo ? '<img'+arAttr(d.photo)+' src="'+imgUrl(d.photo, 1200)+'" alt="'+(d.name||'')+'">' : '<div class="location-detail-photo-placeholder">'+(d.name||'')+'</div>';
+        var photo = d.photo ? '<img'+arAttr(d.photo, 1200)+' loading="lazy" src="'+imgUrl(d.photo, 1200)+'" alt="'+(d.name||'')+'">' : '<div class="location-detail-photo-placeholder">'+(d.name||'')+'</div>';
         var meta = '<div><strong>Type</strong>' + (d.store_type||'') + '</div>';
         if(d.address) meta += '<div><strong>Address</strong>' + d.address + '</div>';
         if(d.phone) meta += '<div><strong>Phone</strong>' + d.phone + '</div>';
