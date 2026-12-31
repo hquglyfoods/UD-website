@@ -13,29 +13,33 @@
   --heading:clamp(32px,4vw,48px);
 }
 button, [role=button], input:is([type=submit],[type=button],[type=reset]),
-.btn, .nav-cta, .nav-order-mobile, .back-link, .article-back a, .form-radio, .form-check, .sv-pill {
+.btn, .nav-order-mobile, .back-link, .article-back a, .form-radio, .form-check, .sv-pill {
   border-radius:9px !important;
   min-height:44px;
   min-width:44px;
 }
-.nav .nav-cta, nav.nav .nav-order-mobile {
-  align-items:center; justify-content:center; padding:0 16px;
-  border:1px solid var(--orange); background:var(--orange); color:var(--text-light);
+/* Extend the hit area without moving the underline away from the label. */
+.nav-cta {position:relative;border-radius:9px}
+.nav-cta::after {content:"";position:absolute;inset:50% 0 auto;height:44px;transform:translateY(-50%)}
+@media (width > 880px) {
+  .menu-tabs .menu-tab {border-radius:0 !important}
 }
-.nav .nav-cta {display:inline-flex}
-.nav .nav-cta:hover, nav.nav .nav-order-mobile:hover {background:var(--bg-navy);color:var(--text-light)}
-.nav:not(.scrolled) :is(.nav-link,.nav-toggle,.nav-more-btn),
 .footer, .footer :is(a,p,span,h2,h3), .hero-cine h1, .cine-cue,
 .btn-primary, .btn-outline-light, .reel-line h2,
 #ud-cookie-banner :is(button,p,a) {color:var(--text-light)}
 #ud-cookie-banner a {text-decoration:underline}
 #ud-cookie-banner button {min-height:44px}
-.nav :is(.nav-link,.nav-cta,.nav-more-link,.nav-more-arrow), .btn, .eyebrow,
+.nav :is(.nav-link,.nav-more-link,.nav-more-arrow), .btn, .eyebrow,
 .pillar-title,.loc-card-tag,.menu-card-cat,.cine-cue,.reel-line .n,
 .footer :is(a,p,span,h2,h3),.footer-bottom,.article-meta,.back-link,.article-back a,
 .form-label,.menu-tab,
 #ud-cookie-banner :is(button,p) {font-size:var(--label) !important}
-.menu-card-desc,.loc-card-city,.loc-card-type {font-size:var(--label) !important}
+.menu-grid .menu-card-desc {font-size:var(--detail) !important}
+@media(max-width:720px) {
+  /* Reuse the mobile body size to keep the home type scale at five sizes. */
+  .menu-grid .menu-card-desc {font-size:var(--body) !important}
+}
+.loc-card-city,.loc-card-type {font-size:var(--label) !important}
 .form-section-desc,.form-hint,.form-note,.menu-page-grid .menu-card-desc {font-size:var(--detail) !important}
 .nav-toggle,.form-section-title,.menu-card-name,.menu-page-grid .menu-card-name,
 .loc-card-name,.article-excerpt,.menu-cat-title,.article-body :is(h2,h3,h4) {font-size:var(--subhead) !important}
@@ -87,7 +91,6 @@ button, [role=button], input:is([type=submit],[type=button],[type=reset]),
   .menu-grid .menu-card-photo {grid-row:1/4;align-self:center;margin:0}
   .menu-grid .menu-card-name,.menu-grid .menu-card-cat {margin-bottom:4px}
 }
-.nav.open .nav-toggle {color:var(--text-dark)}
 .nav.open .nav-left {overflow-y:auto;max-height:calc(100dvh - 100px);gap:4px}
 .nav.open .nav-more-menu {gap:4px}
 .nav.open :is(.nav-link,.nav-more-link) {display:flex;align-items:center;min-height:44px;min-width:44px}

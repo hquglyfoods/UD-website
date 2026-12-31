@@ -81,7 +81,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 
 .nav-link{font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dark-soft);transition:color 0.2s}
 .nav-link:hover{color:var(--orange)}
-.nav-cta{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
+.nav-cta{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
 .nav-toggle{display:none;font-size:22px;color:var(--text-dark);background:none;border:none;cursor:pointer}
 
 @media(max-width:960px){
@@ -92,6 +92,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
   .nav-toggle{display:block}
 
   .nav.open{background:var(--bg-cream)}
+  .nav.open .nav-toggle{color:var(--text-dark)}
   .nav.open .nav-left{display:flex;flex-direction:column;position:absolute;left:0;right:0;gap:18px;background:var(--bg-cream);align-items:flex-start;top:100%;padding:24px 24px 24px;border-bottom:1px solid var(--border-cream)}
   /* 모바일에서는 nav-right (Order Online) 완전 숨김 - 별도 ORDER 버튼으로 대체 */
   .nav-right{display:none !important}
@@ -322,10 +323,10 @@ nav.nav .nav-order-mobile{display:none !important}
 
 
 /* === NAV COLORS (sticky top - navy default, cream on scroll) === */
-.nav .nav-link{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-link{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-link:hover{color:#fff}
-.nav .nav-toggle{color:rgba(245,239,227,0.95);transition:color 0.4s var(--ease)}
-.nav .nav-more-btn{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-toggle{color:var(--text-light);transition:color 0.4s var(--ease)}
+.nav .nav-more-btn{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-more-btn:hover{color:#fff}
 .nav.scrolled .nav-link{color:var(--text-dark-soft)}
 .nav.scrolled .nav-link:hover{color:var(--text-dark)}
