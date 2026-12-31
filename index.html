@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F5EFE3">
-<title>Ugly Donuts &amp; Corn Dogs | Hot Donuts &amp; Korean Corn Dogs</title>
+<title>Hot Donuts &amp; Korean Corn Dogs | Ugly Donuts</title>
 <meta name="description" content="America's first avocado-oil donut &amp; corn dog brand. Hot donuts and Korean corn dogs made to order at our stores in NY, NJ, and TX.">
 <meta name="keywords" content="Korean corn dog, premium corn dogs, handmade donuts, Hot Cheetos corn dog, avocado oil">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -78,7 +78,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 
 .nav-link{font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dark-soft);transition:color 0.2s}
 .nav-link:hover{color:var(--orange)}
-.nav-cta{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
+.nav-cta{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
 .nav-toggle{display:none;font-size:22px;color:var(--text-dark);background:none;border:none;cursor:pointer}
 
 @media(max-width:960px){
@@ -89,6 +89,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
   .nav-toggle{display:block}
 
   .nav.open{background:var(--bg-cream)}
+  .nav.open .nav-toggle{color:var(--text-dark)}
   .nav.open .nav-left{display:flex;flex-direction:column;position:absolute;left:0;right:0;gap:18px;background:var(--bg-cream);align-items:flex-start;top:100%;padding:24px 24px 24px;border-bottom:1px solid var(--border-cream)}
   /* 모바일에서는 nav-right (Order Online) 완전 숨김 - 별도 ORDER 버튼으로 대체 */
   .nav-right{display:none !important}
@@ -258,7 +259,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 
 /* ============ LOCATIONS ============ */
 .findus{padding:120px 0;position:relative;overflow:hidden}
-.findus::before{content:'';position:absolute;inset:0;background-image:url("/images/extracted/c984dc687fde.png");background-size:cover;background-position:center;opacity:0.04;pointer-events:none}
+.findus::before{content:'';position:absolute;inset:0;background-image:url("/images/extracted/findus-navy-720.webp");background-size:cover;background-position:center;opacity:0.04;pointer-events:none}
 .findus-inner{position:relative;z-index:2;text-align:center;max-width:780px;margin:0 auto 56px}
 .findus-inner .eyebrow{margin-bottom:20px}
 .findus-inner h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-0.025em;margin-bottom:24px}
@@ -340,10 +341,10 @@ nav.nav .nav-order-mobile{display:none !important}
 
 
 /* === NAV COLORS (sticky top - navy default, cream on scroll) === */
-.nav .nav-link{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-link{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-link:hover{color:#fff}
-.nav .nav-toggle{color:rgba(245,239,227,0.95);transition:color 0.4s var(--ease)}
-.nav .nav-more-btn{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-toggle{color:var(--text-light);transition:color 0.4s var(--ease)}
+.nav .nav-more-btn{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-more-btn:hover{color:#fff}
 .nav.scrolled .nav-link{color:var(--text-dark-soft)}
 .nav.scrolled .nav-link:hover{color:var(--text-dark)}
@@ -571,6 +572,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 </style>
 <style>@media(min-width:961px){.nav-left{gap:clamp(8px,calc((100vw - 920px) / 6),32px)}.nav-left > .nav-link{white-space:nowrap}}@media(min-width:961px) and (max-width:1300px){.nav-more-menu,.nav-more.open .nav-more-menu{left:auto;right:0;transform:none}}</style>
 <style>.nav-more:not(.open) .nav-more-menu { display: none !important; }</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
@@ -610,7 +612,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 <!-- HERO -->
 <section class="hero-cine" id="top">
   <div class="hero-cine-media" data-par="0.28">
-    <img style="aspect-ratio:1967/800" width="1967" height="800" src="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800" srcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=1200 1200w" sizes="100vw" alt="A Hot Cheetos Korean corn dog, freshly fried" fetchpriority="high">
+    <img style="aspect-ratio:1967/800" width="1967" height="800" src="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800" srcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=1200 1200w" sizes="100vw" loading="eager" alt="A Hot Cheetos Korean corn dog, freshly fried" fetchpriority="high">
   </div>
   <div class="hero-cine-veil"></div>
   <div class="hero-cine-dip" id="heroDip"></div>
@@ -678,7 +680,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
           <img style="aspect-ratio:394/630" src="/.netlify/images?url=%2Fimages%2Fcorn-dog-icon.png&w=200" width="80" height="83" alt="Corn dog icon">
         </div>
         <div class="pillar-title">Korean Corn Dogs</div>
-        <div class="pillar-desc">Your choice of fillings, hand-rolled and battered.</div>
+        <div class="pillar-desc">Your choice of fillings, hand‑rolled and battered.</div>
       </div>
       <div class="pillar fade-up delay-2">
         <div class="pillar-icon">
@@ -689,7 +691,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
           </svg>
         </div>
         <div class="pillar-title">Refreshers &amp; Bubble Tea</div>
-        <div class="pillar-desc">Signature refreshers and bubble tea, made in-house.</div>
+        <div class="pillar-desc">Signature refreshers and bubble tea, made in‑house.</div>
       </div>
       <div class="pillar fade-up delay-3">
         <div class="pillar-icon">
@@ -722,7 +724,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         <img style="aspect-ratio:1372/896" src="/.netlify/images?url=%2Fimages%2Fextracted%2Fe476dac4585e.jpg&w=1000" alt="Korean corn dogs">
         <div class="cat-card-content">
           <div class="cat-card-title">K-Corn Dogs</div>
-          <div class="cat-card-desc">Your choice of fillings, hand-rolled.</div>
+          <div class="cat-card-desc">Your choice of fillings, hand‑rolled.</div>
           <div class="cat-card-arrow">&#8594;</div>
         </div>
       </a>
@@ -784,10 +786,10 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     </div>
     <div class="menu-empty fade-up" id="menu-empty" style="display:none"></div>
     <div class="menu-grid" id="menu-grid"><!--AUTO-HOME-MENU:START-->
-<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1600/1600" src="/.netlify/images?url=%2Fuploads%2Fhot-cheetos-ugdog.jpeg&w=640" alt="Hot Cheetos Corn Dog" loading="lazy"></div><div class="menu-card-cat">Korean Corn Dogs</div><h4 role="heading" aria-level="3" class="menu-card-name">Hot Cheetos Corn Dog</h4><p class="menu-card-desc">Corn dog topped with cheddar cheese sauce and blended hot cheetos</p></a>
-<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1086/1448" src="/.netlify/images?url=%2Fuploads%2Fmidnight-lemonade.jpg&w=640" alt="Midnight Lemonade" loading="lazy"></div><div class="menu-card-cat">Fizzy Refreshers</div><h4 role="heading" aria-level="3" class="menu-card-name">Midnight Lemonade</h4><p class="menu-card-desc">A sparkling lemonade made with premium real fruit lemon syrup, topped with butterfly pea for a magical color twist</p></a>
-<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1080/770" src="/.netlify/images?url=%2Fuploads%2Fnutella-strawberry-copy.jpg&w=640" alt="Nutella Strawberry Donut" loading="lazy"></div><div class="menu-card-cat">Donuts</div><h4 role="heading" aria-level="3" class="menu-card-name">Nutella Strawberry Donut</h4><p class="menu-card-desc">Donut filled with nutella and strawberry slices</p></a>
-<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1215/866" src="/.netlify/images?url=%2Fuploads%2Fpotato-corn-dog.jpg&w=640" alt="Potato Corn Dog" loading="lazy"></div><div class="menu-card-cat">Korean Corn Dogs</div><h4 role="heading" aria-level="3" class="menu-card-name">Potato Corn Dog</h4><p class="menu-card-desc">Potato Korean Corn Dog with choice of inner filling</p></a>
+<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1600/1600" src="/.netlify/images?url=%2Fuploads%2Fhot-cheetos-ugdog.jpeg&w=640" alt="Hot Cheetos Corn Dog" loading="lazy"></div><div class="menu-card-cat">Korean Corn Dogs</div><h3 class="menu-card-name">Hot Cheetos Corn Dog</h3><p class="menu-card-desc">Corn dog topped with cheddar cheese sauce and blended Hot Cheetos</p></a>
+<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1086/1448" src="/.netlify/images?url=%2Fuploads%2Fmidnight-lemonade.jpg&w=640" alt="Midnight Lemonade" loading="lazy"></div><div class="menu-card-cat">Fizzy Refreshers</div><h3 class="menu-card-name">Midnight Lemonade</h3><p class="menu-card-desc">A sparkling lemonade made with premium real fruit lemon syrup, topped with butterfly pea for a magical color twist</p></a>
+<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1080/770" src="/.netlify/images?url=%2Fuploads%2Fnutella-strawberry-copy.jpg&w=640" alt="Nutella Strawberry Donut" loading="lazy"></div><div class="menu-card-cat">Donuts</div><h3 class="menu-card-name">Nutella Strawberry Donut</h3><p class="menu-card-desc">Donut filled with Nutella and strawberry slices</p></a>
+<a href="/menu.html" class="menu-card"><div class="menu-card-photo"><img style="aspect-ratio:1215/866" src="/.netlify/images?url=%2Fuploads%2Fpotato-corn-dog.jpg&w=640" alt="Potato Corn Dog" loading="lazy"></div><div class="menu-card-cat">Korean Corn Dogs</div><h3 class="menu-card-name">Potato Corn Dog</h3><p class="menu-card-desc">Potato Korean corn dog with choice of inner filling</p></a>
 <!--AUTO-HOME-MENU:END--></div>
     <div class="section-cta" id="menu-see-all">
       <a href="/menu.html" class="btn btn-outline btn-arrow">See Full Menu</a>
@@ -851,7 +853,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       </p>
       <div class="franchise-actions fade-up delay-3">
         <a href="/franchise" class="btn btn-primary btn-arrow">Apply Now</a>
-        <a href="/franchise" class="btn btn-outline-light">Learn More</a>
+        <a href="/franchise" class="btn btn-outline-light">Learn about franchising</a>
       </div>
     </div>
   </div>
@@ -910,6 +912,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   </div>
 </footer>
 
+<script src="/js/menu-copy.js"></script>
 <script>
 (function(){
   var nav=document.getElementById('nav');
@@ -951,9 +954,12 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     try { return JSON.parse(document.getElementById('img-ar').textContent) || {}; }
     catch(e){ return {}; }
   })();
-  function arAttr(src){
+  function arAttr(src, width){
     var v = IMG_AR[String(src == null ? '' : src).split(/[?#]/)[0]];
-    return v ? ' style="aspect-ratio:' + v + '"' : '';
+    if(!v) return '';
+    var dims = v.split('/');
+    return ' width="' + dims[0] + '" height="' + dims[1] + '"' +
+      responsive(imgUrl(src, width), '(max-width: 700px) 100vw, 420px', 70);
   }
   // Netlify's image CDN resizes and re-encodes on the fly, so a 2 MB CMS upload
   // reaches a phone as ~100 KB. Mirrors imgUrl() in build-index.js: keep identical.
@@ -963,6 +969,9 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     return '/.netlify/images?url=' + encodeURIComponent(src) + '&w=' + (w || 800);
   }
 
+  function escapeText(value){
+    return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
   function parseFrontmatter(text){
     // Normalize line endings first: (.*)$ below never matches a trailing \r,
     // so a CRLF source file would parse to an empty frontmatter.
@@ -1075,12 +1084,12 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       
       grid.innerHTML = display.map(function(it){
         var d = it.data;
-        var photo = d.photo ? '<img'+arAttr(d.photo)+' src="'+imgUrl(d.photo, 640)+'" alt="'+(d.name||'')+'" loading="lazy">' : '';
+        var photo = d.photo ? '<img'+arAttr(d.photo, 640)+' src="'+imgUrl(d.photo, 640)+'" alt="'+escapeText(d.name||'')+'" loading="lazy">' : '';
         return '<a href="/menu.html" class="menu-card">' +
           '<div class="menu-card-photo">' + photo + '</div>' +
           '<div class="menu-card-cat">' + (d.category||'') + '</div>' +
-          '<h4 role="heading" aria-level="3" class="menu-card-name">' + (d.name||'') + '</h4>' +
-          '<p class="menu-card-desc">' + (d.description||'') + '</p>' +
+          '<h3 class="menu-card-name">' + escapeText(d.name||'') + '</h3>' +
+          '<p class="menu-card-desc">' + escapeText(menuDescription(d.description)) + '</p>' +
           '</a>';
       }).join('');
       
@@ -1105,7 +1114,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       var seeAll = document.getElementById('journal-see-all');
       grid.innerHTML = display.map(function(it){
         var d = it.data;
-        var cover = d.cover ? '<img'+arAttr(d.cover)+' src="'+imgUrl(d.cover, 800)+'" alt="'+(d.title||'')+'" loading="lazy">' : '';
+        var cover = d.cover ? '<img'+arAttr(d.cover, 800)+' src="'+imgUrl(d.cover, 800)+'" alt="'+escapeText(d.title||'')+'" loading="lazy">' : '';
         // slug: it.slug 또는 파일명에서 추출
         var slug = it.slug || (d.slug || '');
         /* Point at the static article page, same form as articleUrlPath() in
@@ -1114,8 +1123,8 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         return '<a href="/journal/'+encodeURIComponent(slug)+'" class="journal-card">' +
           '<div class="journal-card-photo">' + cover + '</div>' +
           '<div class="journal-card-meta">' + (d.category||'Journal') + '<span class="sep">&middot;</span>' + (d.read_time||'3 min read') + '</div>' +
-          '<h3>' + (d.title||'') + '</h3>' +
-          '<p>' + (d.excerpt||'') + '</p>' +
+          '<h3>' + escapeText(d.title||'') + '</h3>' +
+          '<p>' + escapeText(d.excerpt||'') + '</p>' +
           '</a>';
       }).join('');
       grid.style.display = '';
@@ -1148,7 +1157,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         var url = d.maps_url || ('https://www.google.com/maps/search/Ugly+Donuts+Corn+Dogs+' + encodeURIComponent((d.name||'') + ' ' + (d.city||'')));
         return '<a href="' + url + '" target="_blank" rel="noopener" class="loc-card in">' +
           '<div class="loc-card-tag">' + tag + '</div>' +
-          '<div class="loc-card-name">' + (d.name||'') + '</div>' +
+          '<div class="loc-card-name">' + escapeText(d.name||'') + '</div>' +
           '<div class="loc-card-city">' + (d.city||'') + (d.state ? ', ' + d.state : '') + '</div>' +
           '<div class="loc-card-type">' + (d.store_type||'') + '</div>' +
           '</a>';
@@ -1202,23 +1211,26 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   }
   sizeReel();
 
+  var pars = document.querySelectorAll('[data-par]');
   function frame(){
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
     var sh = stageH();
     var vh = window.innerHeight;
 
-    dip.style.opacity = clamp(y / ((hero ? hero.offsetHeight : sh) * 0.85)).toFixed(3);
+    // Read geometry together before changing opacity or transforms.
+    var rt = reel.getBoundingClientRect();
+    var heroHeight = hero ? hero.offsetHeight : sh;
+    var rects = Array.from(pars, function(el){ return el.getBoundingClientRect(); });
+    dip.style.opacity = clamp(y / (heroHeight * 0.85)).toFixed(3);
 
-    var pars = document.querySelectorAll('[data-par]');
     for (var i = 0; i < pars.length; i++){
-      var el = pars[i], r = el.getBoundingClientRect();
+      var el = pars[i], r = rects[i];
       if (r.bottom < -200 || r.top > vh + 200) continue;
       var mid = (r.top + r.height / 2 - vh / 2) / vh;
       el.style.transform = 'translate3d(0,' + (mid * parseFloat(el.getAttribute('data-par')) * 100).toFixed(2) + 'px,0)';
     }
 
-    var rt = reel.getBoundingClientRect();
     reelIn.style.opacity = clamp(rt.top / (sh * 0.8)).toFixed(3);
     if (rt.top <= 0 && rt.bottom >= sh){
       if (!lit){ lit = true; wasPinned = true; shots[BEAT_SHOT[active]].classList.add('on'); lines[BEAT_LINE[active]].classList.add('on'); enter(BEAT_SHOT[active]); }
@@ -1781,7 +1793,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 .ud-cookie-text a{color:var(--orange-light,#CE5512);text-decoration:underline;text-underline-offset:2px}
 .ud-cookie-text a:hover{color:#fff}
 .ud-cookie-actions{display:flex;gap:12px;flex-shrink:0}
-.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:40px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
+.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:9px;min-height:44px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
 .ud-cookie-decline{background:transparent;color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.4)}
 .ud-cookie-decline:hover{border-color:rgba(245,239,227,0.9);color:#fff}
 .ud-cookie-accept{background:var(--orange,#B8470C);color:#fff}
@@ -1825,7 +1837,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   // Only called when the visitor has affirmatively accepted and GPC is off.
   function enableNonEssential(){
     if(gpc){return;}
-    // TODO: initialize Google Analytics / Meta Pixel here, e.g.:
+    // Analytics integrations remain inactive.
     // gtag('consent','update',{analytics_storage:'granted'});
     // window._udAnalyticsEnabled = true;
   }

@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F5EFE3">
-<title>Franchise Inquiry · Ugly Donuts &amp; Corn Dogs</title>
+<title>Franchise Inquiry | Ugly Donuts</title>
 <link rel="canonical" href="https://www.uglydonutsncorndogs.com/franchise">
 <meta name="description" content="Open an Ugly Donuts & Corn Dogs franchise. Premium Korean corn dogs in your city. Apply to our development team.">
 <meta name="robots" content="index, follow">
@@ -296,6 +296,9 @@ button { font-family: inherit; cursor: pointer; border: none; background: transp
   line-height: 1.5;
   font-family: var(--sans);
 }
+@media (max-width: 720px) {
+  #current_businesses { min-height: 100px; }
+}
 .form-select {
   appearance: none;
   -webkit-appearance: none;
@@ -395,7 +398,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: transp
   display: block;
   margin-bottom: 12px;
 }
-.form-success h3 {
+.form-success h2 {
   font-family: var(--serif);
   font-weight: 500;
   font-size: 1.8rem;
@@ -443,7 +446,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: transp
   font-size: 13px; color: var(--text-light-soft);
   line-height: 1.65; max-width: 30ch;
 }
-.footer-col h3 {
+.footer-col h2 {
   font-size: 11px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--text-light); margin-bottom: 20px;
@@ -573,12 +576,13 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   .footer-col a,.footer-legal-links a,.footer-bottom a{display:inline-block;padding:13px 0;min-width:44px}
   input[type=checkbox],input[type=radio]{width:22px;height:22px}
   label:has(> input[type=checkbox]),label:has(> input[type=radio]){min-height:44px;display:flex;align-items:center;gap:10px}
-  .nav-link,.nav-more-link,.nav-cta,.nav-more-arrow,.eyebrow,.hero-eyebrow,.btn,.pillar-title,.menu-card-cat,.loc-card-tag,.menu-tab,.heritage-intro,.n,.footer h3,.footer span,.footer a{font-size:12px !important}
+  .nav-link,.nav-more-link,.nav-cta,.nav-more-arrow,.eyebrow,.hero-eyebrow,.btn,.pillar-title,.menu-card-cat,.loc-card-tag,.menu-tab,.heritage-intro,.n,.footer h2,.footer span,.footer a{font-size:12px !important}
   .menu-page-grid .menu-card-desc,.menu-card-desc{font-size:12.5px !important}
 }
 </style>
 <style>@media(min-width:961px){.nav-left{gap:clamp(8px,calc((100vw - 920px) / 6),32px)}.nav-left > .nav-link{white-space:nowrap}}@media(min-width:961px) and (max-width:1300px){.nav-more-menu,.nav-more.open .nav-more-menu{left:auto;right:0;transform:none}}</style>
 <style>.nav-more:not(.open) .nav-more-menu { display: none !important; }</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
@@ -649,11 +653,11 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 
         <div class="form-row">
           <div class="form-group">
-            <label for="first_name" class="form-label">First Name <span class="req">*</span></label>
+            <label for="first_name" class="form-label">First name <span class="req">*</span></label>
             <input class="form-input" type="text" name="first_name" required id="first_name" maxlength="200">
           </div>
           <div class="form-group">
-            <label for="last_name" class="form-label">Last Name <span class="req">*</span></label>
+            <label for="last_name" class="form-label">Last name <span class="req">*</span></label>
             <input class="form-input" type="text" name="last_name" required id="last_name" maxlength="200">
           </div>
         </div>
@@ -668,7 +672,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
           </div>
         </div>
         <div class="form-group">
-          <label for="city_state" class="form-label">City, State <span class="req">*</span></label>
+          <label for="city_state" class="form-label">City, state <span class="req">*</span></label>
           <input class="form-input" type="text" name="city_state" placeholder="e.g. Los Angeles, CA" required id="city_state" maxlength="200">
         </div>
       </div>
@@ -679,14 +683,14 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         <div class="form-section-desc">Where, when, and how big.</div>
 
         <div class="form-group">
-          <label for="territories" class="form-label">Interested Territories <span class="req">*</span></label>
+          <label for="territories" class="form-label">Interested territories <span class="req">*</span></label>
           <input class="form-input" type="text" name="territories" placeholder="e.g. LA county, Orange County, San Diego" required id="territories" maxlength="200">
           <div class="form-hint">List specific cities or regions you would like to operate in.</div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="timeline" class="form-label">Timeline to Open</label>
+            <label for="timeline" class="form-label">Timeline to open</label>
             <select class="form-select" name="timeline" id="timeline">
     <option value="" disabled selected>Select timeline</option>
     <option value="Immediately">Immediately</option>
@@ -715,7 +719,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         <div class="form-section-desc">Used only to determine fit and kept strictly confidential.</div>
 
         <div class="form-group">
-          <label for="net_worth" class="form-label">Personal Net Worth <span class="req">*</span></label>
+          <label for="net_worth" class="form-label">Personal net worth <span class="req">*</span></label>
           <select class="form-select" name="net_worth" required id="net_worth">
     <option value="" disabled selected>Select range</option>
     <option value="Under $250,000">Under $250,000</option>
@@ -727,7 +731,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </div>
 
         <div class="form-group">
-          <label for="liquid_cash" class="form-label">Available Liquid Cash <span class="req">*</span></label>
+          <label for="liquid_cash" class="form-label">Available liquid cash <span class="req">*</span></label>
           <select class="form-select" name="liquid_cash" required id="liquid_cash">
     <option value="" disabled selected>Select range</option>
     <option value="Under $100,000">Under $100,000</option>
@@ -841,7 +845,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 
     <div class="form-success">
       <span class="hand">thank you.</span>
-      <h3 role="heading" aria-level="2">Inquiry received.</h3>
+      <h2>Inquiry received.</h2>
       <p>We have your information. Our development team will review your inquiry and reply within five business days. If there is a fit, we will set up a first conversation.</p>
     </div>
   </div>
@@ -863,7 +867,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </div>
       </div>
       <div class="footer-col">
-        <h3 role="heading" aria-level="2">Visit</h3>
+        <h2>Visit</h2>
         <ul>
           <li><a href="/locations.html">Locations</a></li>
           <li><a href="/menu.html">Menu</a></li>
@@ -872,7 +876,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </ul>
       </div>
       <div class="footer-col">
-        <h3 role="heading" aria-level="2">Brand</h3>
+        <h2>Brand</h2>
         <ul>
           <li><a href="/story.html">Our Story</a></li>
           <li><a href="/journal.html">Journal</a></li>
@@ -883,7 +887,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </ul>
       </div>
       <div class="footer-col">
-        <h3 role="heading" aria-level="2">Connect</h3>
+        <h2>Connect</h2>
         <ul>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="https://www.instagram.com/uglydonutsncorndogs" target="_blank" rel="noopener">Instagram</a></li>
@@ -1040,7 +1044,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 .ud-cookie-text a{color:var(--orange-light,#CE5512);text-decoration:underline;text-underline-offset:2px}
 .ud-cookie-text a:hover{color:#fff}
 .ud-cookie-actions{display:flex;gap:12px;flex-shrink:0}
-.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:40px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
+.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:9px;min-height:44px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
 .ud-cookie-decline{background:transparent;color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.4)}
 .ud-cookie-decline:hover{border-color:rgba(245,239,227,0.9);color:#fff}
 .ud-cookie-accept{background:var(--orange,#B8470C);color:#fff}
@@ -1084,7 +1088,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   // Only called when the visitor has affirmatively accepted and GPC is off.
   function enableNonEssential(){
     if(gpc){return;}
-    // TODO: initialize Google Analytics / Meta Pixel here, e.g.:
+    // Analytics integrations remain inactive.
     // gtag('consent','update',{analytics_storage:'granted'});
     // window._udAnalyticsEnabled = true;
   }

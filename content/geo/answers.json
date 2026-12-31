@@ -2,7 +2,7 @@
   "_note": "GEO answer-first copy (2026-10-27). Rendered by build-index.js section 10 and store pages. Franchise content intentionally excluded.",
   "pages": {
     "/": {
-      "title": "Ugly Donuts & Corn Dogs | Hot Donuts & Korean Corn Dogs",
+      "title": "Hot Donuts & Korean Corn Dogs | Ugly Donuts",
       "meta": "America's first avocado-oil donut & corn dog brand. Hot donuts and Korean corn dogs made to order at our stores in NY, NJ, and TX.",
       "intro": "Ugly Donuts & Corn Dogs (어글리) is America's first avocado-oil donut & corn dog brand. Every corn dog is battered and fried to order, and every hot donut is finished by hand after you order. You can find our stores in [Forest Hills](/locations/new-york/forest-hills), [Bushwick](/locations/new-york/bushwick), [East Rutherford](/locations/new-jersey/american-dream), and [Pearland](/locations/texas/pearland).",
       "facts": [
@@ -41,7 +41,7 @@
       ]
     },
     "/locations": {
-      "title": "Locations | Hot Donuts & Korean Corn Dogs in NY, NJ, TX",
+      "title": "Donut & Corn Dog Locations in NY, NJ, TX | Ugly Donuts",
       "meta": "Find Ugly Donuts & Corn Dogs locations in Forest Hills, Bushwick, East Rutherford, and Pearland. Stop by for fresh hot donuts and Korean corn dogs.",
       "intro": "Ugly Donuts & Corn Dogs operates 4 stores across New York, New Jersey, and Texas. You can get our made-to-order hot donuts and Korean corn dogs in Forest Hills, Bushwick, East Rutherford, and Pearland. See today's hours on our Google profile.",
       "facts": [
@@ -169,7 +169,7 @@
       ]
     },
     "/story": {
-      "title": "Our Story | Ugly Donuts & Corn Dogs (어글리)",
+      "title": "Our Story (어글리) | Ugly Donuts",
       "meta": "How Ugly Donuts & Corn Dogs (어글리) started serving made-to-order hot donuts and Korean corn dogs fried in avocado oil.",
       "intro": "Ugly Donuts & Corn Dogs (어글리) was founded by John Kim, who remembers his mother buying him a corn dog in Korea about 30 years ago. The Korean corn dog traces its heritage to the Korean War when American troops shared corn dogs, leading to a Korean version made with rice flour batter and mozzarella. Today, we honor that history by serving fresh Korean corn dogs and handmade hot donuts.",
       "facts": [
@@ -198,7 +198,7 @@
   },
   "stores": {
     "american-dream": {
-      "title": "Hot Donuts & Korean Corn Dogs at American Dream Mall",
+      "title": "Donuts & Korean Corn Dogs at American Dream",
       "meta": "Ugly Donuts & Corn Dogs serves hot donuts and Korean corn dogs on Level 2 of the American Dream mall in East Rutherford. Fried in 100% avocado oil.",
       "h1": "Hot Donuts & Korean Corn Dogs at American Dream Mall",
       "qa": [
@@ -229,7 +229,7 @@
       ]
     },
     "bushwick": {
-      "title": "Hot Donuts & Korean Corn Dogs in Bushwick, Brooklyn",
+      "title": "Donuts & Korean Corn Dogs in Bushwick",
       "meta": "Ugly Donuts & Corn Dogs makes fresh hot donuts and Korean corn dogs on Knickerbocker Ave in Bushwick. Fried in 100% avocado oil.",
       "h1": "Hot Donuts & Korean Corn Dogs in Bushwick, Brooklyn",
       "qa": [
@@ -256,7 +256,7 @@
       ]
     },
     "forest-hills": {
-      "title": "Hot Donuts & Korean Corn Dogs in Forest Hills, Queens",
+      "title": "Donuts & Korean Corn Dogs in Forest Hills",
       "meta": "Ugly Donuts & Corn Dogs serves made-to-order hot donuts and premium Korean corn dogs on Austin St in Forest Hills. Fried in 100% avocado oil.",
       "h1": "Hot Donuts & Korean Corn Dogs in Forest Hills, Queens",
       "qa": [

@@ -3,7 +3,7 @@
 # can find newly-added menu items and articles.
 
 [build]
-  command = "node build-index.js"
+  command = "node build-index.js && node tools/check-seo.js --warn-only"
   publish = "."
 
 [[headers]]

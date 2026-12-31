@@ -10,7 +10,7 @@
 <link rel="shortcut icon" href="/images/favicon/favicon.ico?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F5EFE3">
-<title>Journal · Ugly Donuts &amp; Corn Dogs</title>
+<title>Journal Article | Ugly Donuts</title>
 <meta name="description" content="Stories from the Ugly Donuts kitchen and beyond.">
 <meta name="keywords" content="Korean corn dog, premium corn dogs, handmade donuts, Hot Cheetos corn dog, avocado oil">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -85,7 +85,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 
 .nav-link{font-size:11px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-dark-soft);transition:color 0.2s}
 .nav-link:hover{color:var(--orange)}
-.nav-cta{font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
+.nav-cta{font-size:12px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:var(--orange);border-bottom:1.5px solid var(--orange);padding-bottom:4px}
 .nav-toggle{display:none;font-size:22px;color:var(--text-dark);background:none;border:none;cursor:pointer}
 
 @media(max-width:960px){
@@ -96,6 +96,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
   .nav-toggle{display:block}
 
   .nav.open{background:var(--bg-cream)}
+  .nav.open .nav-toggle{color:var(--text-dark)}
   .nav.open .nav-left{display:flex;flex-direction:column;position:absolute;left:0;right:0;gap:18px;background:var(--bg-cream);align-items:flex-start;top:100%;padding:24px 24px 24px;border-bottom:1px solid var(--border-cream)}
   /* 모바일에서는 nav-right (Order Online) 완전 숨김 - 별도 ORDER 버튼으로 대체 */
   .nav-right{display:none !important}
@@ -287,7 +288,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 .footer-wordmark img{width:220px;height:auto;display:block}
 .footer-tagline{font-size:13px;color:var(--text-light-soft);line-height:1.65;max-width:32ch}
 @media(max-width:540px){.footer-tagline{margin:0 auto}}
-.footer-col h3{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-light);margin-bottom:22px}
+.footer-col h2{font-size:11px;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-light);margin-bottom:22px}
 .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:14px}
 .footer-col a{font-size:13px;color:var(--text-light-soft);transition:color 0.2s}
 .footer-col a:hover{color:var(--orange)}
@@ -320,10 +321,10 @@ nav.nav .nav-order-mobile{display:none !important}
 
 
 /* === NAV COLORS (sticky top - navy default, cream on scroll) === */
-.nav .nav-link{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-link{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-link:hover{color:#fff}
-.nav .nav-toggle{color:rgba(245,239,227,0.95);transition:color 0.4s var(--ease)}
-.nav .nav-more-btn{color:rgba(245,239,227,0.85);transition:color 0.4s var(--ease)}
+.nav .nav-toggle{color:var(--text-light);transition:color 0.4s var(--ease)}
+.nav .nav-more-btn{color:var(--text-light);transition:color 0.4s var(--ease)}
 .nav .nav-more-btn:hover{color:#fff}
 .nav.scrolled .nav-link{color:var(--text-dark-soft)}
 .nav.scrolled .nav-link:hover{color:var(--text-dark)}
@@ -439,8 +440,8 @@ nav.nav .nav-order-mobile{display:none !important}
 
 .article-body{font-family:var(--sans);font-size:17px;line-height:1.75;color:var(--text-dark)}
 .article-body p{margin-bottom:24px}
-.article-body h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;letter-spacing:-0.018em;margin:56px 0 24px;color:var(--text-dark)}
-.article-body h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.2;margin:40px 0 18px}
+.article-body h2:not(.was-h3):not(.was-h4){font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;letter-spacing:-0.018em;margin:56px 0 24px;color:var(--text-dark)}
+.article-body h3:not(.was-h4),.article-body .was-h3{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,2.2vw,1.6rem);line-height:1.2;margin:40px 0 18px}
 .article-body em, .article-body i{color:var(--orange);font-family:var(--serif);font-style:italic}
 .article-body strong, .article-body b{font-weight:600;color:var(--text-dark)}
 .article-body a{color:var(--orange);border-bottom:1px solid var(--orange);padding-bottom:1px}
@@ -449,6 +450,7 @@ nav.nav .nav-order-mobile{display:none !important}
 .article-body li{margin-bottom:10px}
 .article-body blockquote{border-left:3px solid var(--orange);padding:8px 0 8px 24px;margin:32px 0;font-family:var(--serif);font-style:italic;font-size:1.15em;color:var(--text-dark-soft)}
 .article-body img{display:block;width:100%;height:auto;margin:32px 0;border-radius:8px}
+.article-body .was-h4{font-size:1em}
 .article-body hr{border:0;border-top:1px solid var(--border-cream);margin:48px 0}
 .article-body code{background:rgba(9,16,24,0.06);padding:2px 6px;border-radius:3px;font-family:monospace;font-size:0.9em}
 
@@ -462,6 +464,7 @@ nav.nav .nav-order-mobile{display:none !important}
 .back-link-wrap{padding:90px 0 0;background:var(--bg-cream)}
 @media(max-width:960px){.back-link-wrap{padding:80px 0 0}}
 
+.article-loading{font:inherit}
 .article-loading,.article-error{text-align:center;padding:60px 24px;color:var(--text-dark-soft)}
 .article-error h1{font-family:var(--serif);font-weight:400;font-size:2rem;margin-bottom:16px;color:var(--text-dark)}
 .article-error a{color:var(--orange);border-bottom:1px solid var(--orange)}
@@ -483,12 +486,13 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   .footer-col a,.footer-legal-links a,.footer-bottom a{display:inline-block;padding:13px 0;min-width:44px}
   input[type=checkbox],input[type=radio]{width:22px;height:22px}
   label:has(> input[type=checkbox]),label:has(> input[type=radio]){min-height:44px;display:flex;align-items:center;gap:10px}
-  .nav-link,.nav-more-link,.nav-cta,.nav-more-arrow,.eyebrow,.hero-eyebrow,.btn,.pillar-title,.menu-card-cat,.loc-card-tag,.menu-tab,.heritage-intro,.n,.footer h3,.footer span,.footer a{font-size:12px !important}
+  .nav-link,.nav-more-link,.nav-cta,.nav-more-arrow,.eyebrow,.hero-eyebrow,.btn,.pillar-title,.menu-card-cat,.loc-card-tag,.menu-tab,.heritage-intro,.n,.footer h2,.footer span,.footer a{font-size:12px !important}
   .menu-page-grid .menu-card-desc,.menu-card-desc{font-size:12.5px !important}
 }
 </style>
 <style>@media(min-width:961px){.nav-left{gap:clamp(8px,calc((100vw - 920px) / 6),32px)}.nav-left > .nav-link{white-space:nowrap}}@media(min-width:961px) and (max-width:1300px){.nav-more-menu,.nav-more.open .nav-more-menu{left:auto;right:0;transform:none}}</style>
 <style>.nav-more:not(.open) .nav-more-menu { display: none !important; }</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
@@ -533,7 +537,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 <section class="article-page">
   <div class="container">
     <div id="article-content">
-      <div class="article-loading">Loading article...</div>
+      <h1 class="article-loading">Loading article...</h1>
     </div>
     <div class="article-back">
       <a href="/journal.html">&larr; Back to Journal</a>
@@ -556,7 +560,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </div>
       </div>
       <div class="footer-col">
-        <h3>Visit</h3>
+        <h2>Visit</h2>
         <ul>
           <li><a href="/locations.html">Locations</a></li>
           <li><a href="/menu.html">Menu</a></li>
@@ -565,7 +569,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Brand</h3>
+        <h2>Brand</h2>
         <ul>
           <li><a href="/story.html">Our Story</a></li>
           <li><a href="/journal.html">Journal</a></li>
@@ -576,7 +580,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Connect</h3>
+        <h2>Connect</h2>
         <ul>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="https://www.instagram.com/uglydonutsncorndogs" target="_blank" rel="noopener">Instagram</a></li>
@@ -625,6 +629,17 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 
 <script>
 (function(){
+  var IMG_AR = (function(){
+    try { return JSON.parse(document.getElementById('img-ar').textContent) || {}; }
+    catch(e){ return {}; }
+  })();
+  function arAttr(src, width){
+    var v = IMG_AR[String(src == null ? '' : src).split(/[?#]/)[0]];
+    if(!v) return '';
+    var dims = v.split('/');
+    return ' width="' + dims[0] + '" height="' + dims[1] + '"' +
+      responsive(imgUrl(src, width), '(max-width: 900px) 100vw, 900px');
+  }
   function getSlug(){
     var params = new URLSearchParams(window.location.search);
     return params.get('slug');
@@ -689,6 +704,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   
   function markdownToHtml(md){
     if(!md) return '';
+    var headingStack = [];
     var lines = md.split('\n');
     var html = '';
     var inList = false;
@@ -725,9 +741,12 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       var h = line.match(/^(#{1,6})\s+(.+)$/);
       if(h){
         flushPara(); flushList(); flushQuote();
-        var level = Math.min(h[1].length, 6);
-        if(level === 1) level = 2;
-        html += '<h' + level + '>' + processInline(h[2]) + '</h' + level + '>\n';
+        var original = Math.max(2, h[1].length);
+        while (headingStack.length && headingStack[headingStack.length - 1] >= original) headingStack.pop();
+        headingStack.push(original);
+        var level = headingStack.length + 1;
+        var style = level === original ? '' : ' class="was-h' + original + '"';
+        html += '<h' + level + style + '>' + processInline(h[2]) + '</h' + level + '>\n';
         continue;
       }
       if(/^---+\s*$/.test(line) || /^\*\*\*+\s*$/.test(line)){
@@ -767,7 +786,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       var img = line.match(/^!\[([^\]]*)\]\(([^\)]+)\)\s*$/);
       if(img){
         flushPara(); flushList(); flushQuote();
-        html += '<img src="' + safeUrl(img[2]) + '" alt="' + escapeHtml(img[1]) + '" loading="lazy">\n';
+        html += '<img' + arAttr(img[2], 1200) + ' src="' + imgUrl(safeUrl(img[2]), 1200) + '" alt="' + escapeHtml(img[1]) + '" loading="lazy">\n';
         continue;
       }
       if(line.trim() === ''){
@@ -815,9 +834,11 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       var d = parsed.data;
       var bodyHtml = markdownToHtml(parsed.body);
       
-      if(d.title) document.title = d.title + ' · Ugly Donuts & Corn Dogs';
+      var lookup = document.getElementById('article-titles');
+      var titles = lookup ? JSON.parse(lookup.textContent) : {};
+      if(titles[slug]) document.title = titles[slug];
       
-      var cover = d.cover ? '<div class="article-cover"><img src="' + imgUrl(d.cover, 1200) + '" alt="' + (d.title||'') + '"></div>' : '';
+      var cover = d.cover ? '<div class="article-cover"><img' + arAttr(d.cover, 1200) + ' src="' + imgUrl(d.cover, 1200) + '" alt="' + escapeHtml(String(d.title||'')).replace(/"/g,'&quot;') + '"></div>' : '';
       var dateStr = formatDate(d.published_date);
       var category = d.category || 'Journal';
       var readTime = d.read_time || '';
@@ -828,8 +849,8 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       
       var html =
         '<div class="article-meta">' + metaParts.join('') + '</div>' +
-        '<h1 class="article-title">' + (d.title || 'Untitled') + '</h1>' +
-        (d.excerpt ? '<p class="article-excerpt">' + d.excerpt + '</p>' : '') +
+        '<h1 class="article-title">' + escapeHtml(String(d.title || 'Untitled')) + '</h1>' +
+        (d.excerpt ? '<p class="article-excerpt">' + escapeHtml(String(d.excerpt)) + '</p>' : '') +
         cover +
         '<div class="article-body">' + bodyHtml + '</div>';
       
@@ -869,7 +890,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 .ud-cookie-text a{color:var(--orange-light,#CE5512);text-decoration:underline;text-underline-offset:2px}
 .ud-cookie-text a:hover{color:#fff}
 .ud-cookie-actions{display:flex;gap:12px;flex-shrink:0}
-.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:40px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
+.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:9px;min-height:44px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
 .ud-cookie-decline{background:transparent;color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.4)}
 .ud-cookie-decline:hover{border-color:rgba(245,239,227,0.9);color:#fff}
 .ud-cookie-accept{background:var(--orange,#B8470C);color:#fff}
@@ -913,7 +934,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   // Only called when the visitor has affirmatively accepted and GPC is off.
   function enableNonEssential(){
     if(gpc){return;}
-    // TODO: initialize Google Analytics / Meta Pixel here, e.g.:
+    // Analytics integrations remain inactive.
     // gtag('consent','update',{analytics_storage:'granted'});
     // window._udAnalyticsEnabled = true;
   }

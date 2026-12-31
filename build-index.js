@@ -21,6 +21,7 @@
  */
 
 const fs = require('fs');
+const menuDescription = require('./js/menu-copy');
 const path = require('path');
 
 const ROOT = __dirname;
@@ -195,6 +196,7 @@ function attrEscape(s) {
 // Mirrors article.html markdownToHtml so static bodies match the JS render.
 function markdownToHtml(md) {
   if (!md) return '';
+  const headingStack = [];
   const lines = md.split('\n');
   let html = '', inList = false, listType = '', inQuote = false, paraLines = [];
   function flushPara() {
@@ -218,7 +220,17 @@ function markdownToHtml(md) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     const h = line.match(/^(#{1,6})\s+(.+)$/);
-    if (h) { flushPara(); flushList(); flushQuote(); let level = Math.min(h[1].length, 6); if (level === 1) level = 2; html += '<h' + level + '>' + processInline(h[2]) + '</h' + level + '>\n'; continue; }
+    if (h) {
+      flushPara(); flushList(); flushQuote();
+      // Promote skipped levels as a group, keeping siblings at the same depth.
+      const original = Math.max(2, h[1].length);
+      while (headingStack.length && headingStack[headingStack.length - 1] >= original) headingStack.pop();
+      headingStack.push(original);
+      const level = headingStack.length + 1;
+      const style = level === original ? '' : ' class="was-h' + original + '"';
+      html += '<h' + level + style + '>' + processInline(h[2]) + '</h' + level + '>\n';
+      continue;
+    }
     if (/^---+\s*$/.test(line) || /^\*\*\*+\s*$/.test(line)) { flushPara(); flushList(); flushQuote(); html += '<hr>\n'; continue; }
     if (/^>\s?/.test(line)) { flushPara(); flushList(); if (!inQuote) { html += '<blockquote>\n'; inQuote = true; } html += '<p>' + processInline(line.replace(/^>\s?/, '')) + '</p>\n'; continue; }
     else if (inQuote && line.trim() === '') { flushQuote(); continue; }
@@ -344,12 +356,57 @@ const articles = readItems('content/articles')
 // (links, canonical, sitemap) on this one form.
 function articleUrlPath(slug) { return '/journal/' + slug; }
 
+// Keep editorial headlines intact. Future CMS posts can supply seo_title.
+const shortTitles = require('./tools/article-titles.json');
+const articleTitles = Object.create(null);
+const usedTitles = new Set();
+const titleSuffix = ' | Ugly Donuts';
+const titleBudget = 60 - titleSuffix.length;
+function uniqueTitle(value, fallback, compact) {
+  const phrase = value.trim().replace(/\s+/g, ' ').replace(/\s*\| Ugly Donuts$/i, '');
+  for (let n = 1; ; n++) {
+    const ending = (n === 1 ? '' : ' (' + n + ')') + titleSuffix;
+    const limit = 60 - ending.length;
+    let text = compact && phrase.length > limit ? compact : phrase;
+    if (text.length > limit) {
+      text = text.replace(/^(?:the )?(?:ultimate|complete|essential) guide to /i, '')
+        .replace(/^./, c => c.toUpperCase());
+    }
+    if (text.length > limit) {
+      const lead = text.split(/[:|–—]|\s-\s/)[0].trim();
+      text = lead.length >= 20 && lead.length <= limit
+        ? lead : text.slice(0, limit + 1).replace(/\s+\S*$/, '');
+      if (text.length > limit) {
+        text = Array.from(text).slice(0, limit - 1).join('').slice(0, limit - 1).replace(/[\uD800-\uDBFF]$/, '') + '…';
+      }
+      text = text.replace(/(?:\s+(?:and|or|the|a|an|to|for|of|with|in|at|on|very|our|your|from|by|about|into|is|are|you|can|how|why|this|these))+$/i, '');
+    }
+    text = text.replace(/[\s&,;:|/–—-]+$/, '');
+    const title = (text || fallback) + ending;
+    if (usedTitles.has(title.toLowerCase())) continue;
+    usedTitles.add(title.toLowerCase());
+    return title;
+  }
+}
+
+for (const {slug, data} of articles) {
+  const entry = shortTitles[slug];
+  const curated = entry && entry.headline === data.title ? entry.short : '';
+  articleTitles[slug] = uniqueTitle(String(data.seo_title || '').trim() || curated || String(data.title), 'Journal');
+}
+
 /* ---- 2a. per-article static pages ---- */
 
 const APATH = path.join(ROOT, 'article.html');
 const outDir = path.join(ROOT, 'journal');
 if (fs.existsSync(APATH)) {
-  const template = fs.readFileSync(APATH, 'utf8');
+  const template = injectBetween(injectBetween(fs.readFileSync(APATH, 'utf8'),
+    '<!--AUTO-IMG-AR:START-->', '<!--AUTO-IMG-AR:END-->', ''),
+    '<!--ARTICLE-TITLES-->', '<!--/ARTICLE-TITLES-->', '', '</head>');
+  // Only the legacy ?slug= route needs the lookup, not every static article.
+  fs.writeFileSync(APATH, injectBetween(template, '<!--ARTICLE-TITLES-->', '<!--/ARTICLE-TITLES-->',
+    '<script type="application/json" id="article-titles">' +
+    JSON.stringify(articleTitles).replace(/</g, '\\u003c') + '</script>'));
   fs.mkdirSync(outDir, { recursive: true });
   // Clean previously generated article pages so deleted articles do not linger.
   fs.readdirSync(outDir).forEach(function (f) { if (f.endsWith('.html')) fs.unlinkSync(path.join(outDir, f)); });
@@ -358,15 +415,15 @@ if (fs.existsSync(APATH)) {
     const d = it.data;
     const url = SITE + articleUrlPath(it.slug);
     const bodyHtml = markdownToHtml(it.body || '');
-    const cover = d.cover ? '<div class="article-cover"><img src="' + imgUrl(d.cover, 1200) + '" alt="' + attrEscape(d.title || '') + '"></div>' : '';
+    const cover = d.cover ? '<div class="article-cover"><img loading="eager" src="' + imgUrl(d.cover, 1200) + '" alt="' + attrEscape(d.title || '') + '"></div>' : '';
     const dateStr = formatDate(d.published_date);
     const metaParts = ['<span>' + (d.category || 'Journal') + '</span>'];
     if (dateStr) metaParts.push('<span class="sep">&middot;</span><span class="date">' + dateStr + '</span>');
     if (d.read_time) metaParts.push('<span class="sep">&middot;</span><span class="date">' + d.read_time + '</span>');
     const baked =
       '<div class="article-meta">' + metaParts.join('') + '</div>' +
-      '<h1 class="article-title">' + (d.title || 'Untitled') + '</h1>' +
-      (d.excerpt ? '<p class="article-excerpt">' + d.excerpt + '</p>' : '') +
+      '<h1 class="article-title">' + escapeHtml(d.title || 'Untitled') + '</h1>' +
+      (d.excerpt ? '<p class="article-excerpt">' + escapeHtml(d.excerpt) + '</p>' : '') +
       cover +
       '<div class="article-body">' + bodyHtml + '</div>';
 
@@ -383,9 +440,9 @@ if (fs.existsSync(APATH)) {
 
     let page = template;
     page = page.replace('<div id="article-content">', '<div id="article-content" data-prerendered="true">');
-    page = page.replace('<div class="article-loading">Loading article...</div>', baked);
-    page = page.replace('<title>Journal · Ugly Donuts &amp; Corn Dogs</title>',
-      '<title>' + attrEscape(d.title || 'Journal') + ' · Ugly Donuts &amp; Corn Dogs</title>');
+    page = page.replace('<h1 class="article-loading">Loading article...</h1>', baked);
+    page = page.replace('<title>Journal Article | Ugly Donuts</title>',
+      () => '<title>' + attrEscape(articleTitles[it.slug]) + '</title>');
     page = page.replace('<meta name="description" content="Stories from the Ugly Donuts kitchen and beyond.">',
       '<meta name="description" content="' + attrEscape(metaDesc(d.excerpt || '')) + '">');
     page = page.replace('<link rel="canonical" href="https://www.uglydonutsncorndogs.com/article.html">',
@@ -448,8 +505,8 @@ if (fs.existsSync(JPATH)) {
       '<div class="journal-page-card-photo">' + coverImg + '</div>' +
       '<div class="journal-page-card-meta">' + (d.category || 'Journal') +
       '<span class="sep">&middot;</span>' + (d.read_time || '3 min read') + '</div>' +
-      '<h3 role="heading" aria-level="2">' + (d.title || '') + '</h3>' +
-      '<p>' + (d.excerpt || '') + '</p></a>';
+      '<h2>' + escapeHtml(d.title || '') + '</h2>' +
+      '<p>' + escapeHtml(d.excerpt || '') + '</p></a>';
   }).join('\n');
   const hasArticles = articles.length > 0;
 
@@ -511,8 +568,8 @@ if (fs.existsSync(JPATH)) {
     const photo = d.photo ? '<img src="' + imgUrl(d.photo, 640) + '" alt="' + attrEscape(d.name || '') + '" loading="lazy">' : '';
     return '<a href="/menu.html" class="menu-card"><div class="menu-card-photo">' + photo + '</div>' +
       '<div class="menu-card-cat">' + escapeHtml(d.category || '') + '</div>' +
-      '<h4 role="heading" aria-level="3" class="menu-card-name">' + escapeHtml(d.name || '') + '</h4>' +
-      '<p class="menu-card-desc">' + escapeHtml(d.description || '') + '</p></a>';
+      '<h3 class="menu-card-name">' + escapeHtml(d.name || '') + '</h3>' +
+      '<p class="menu-card-desc">' + escapeHtml(menuDescription(d.description)) + '</p></a>';
   }).join('\n');
 
   const jpick = articles.slice(0, 3);
@@ -561,14 +618,14 @@ if (fs.existsSync(MPATH)) {
   function menuCard(it) {
     const d = it.data;
     const photo = d.photo ? '<img src="' + imgUrl(d.photo, 400) + '" alt="' + attrEscape(d.name || '') + '" loading="lazy">' : '';
-    return '<div class="menu-card"><div class="menu-card-text"><h4 role="heading" aria-level="3" class="menu-card-name">' + (d.name || '') + '</h4>' +
-      '<p class="menu-card-desc">' + (d.description || '') + '</p></div>' +
+    return '<div class="menu-card"><div class="menu-card-text"><h3 class="menu-card-name">' + escapeHtml(d.name || '') + '</h3>' +
+      '<p class="menu-card-desc">' + escapeHtml(menuDescription(d.description)) + '</p></div>' +
       '<div class="menu-card-photo">' + photo + '</div></div>';
   }
   let grid = '', curCat = null;
   items.forEach(function (it) {
     const c = it.data.category || 'Other';
-    if (c !== curCat) { grid += '<div class="menu-cat-header"><h3 role="heading" aria-level="2" class="menu-cat-title">' + c + '</h3></div>'; curCat = c; }
+    if (c !== curCat) { grid += '<div class="menu-cat-header"><h2 class="menu-cat-title">' + escapeHtml(c) + '</h2></div>'; curCat = c; }
     grid += menuCard(it);
   });
   const has = items.length > 0;
@@ -587,7 +644,7 @@ if (fs.existsSync(MPATH)) {
     const cat = it.data.category || 'Other';
     if (!secMap[cat]) { secMap[cat] = []; secOrder.push(cat); }
     const mi = { '@type': 'MenuItem', name: it.data.name || '' };
-    if (it.data.description) mi.description = it.data.description;
+    if (it.data.description) mi.description = menuDescription(it.data.description);
     if (it.data.photo) mi.image = SITE + it.data.photo;
     secMap[cat].push(mi);
   });
@@ -617,13 +674,13 @@ if (fs.existsSync(LPATH)) {
     const storeUrl = '/locations/' + stateSlug(d.state) + '/' + it.slug + '.html';
     const tag = d.store_type === 'Flagship' ? 'Flagship' : (d.state === 'NY' ? 'New York' : d.state === 'TX' ? 'Texas' : d.state === 'NJ' ? 'New Jersey' : (d.state || ''));
     const url = d.maps_url || ('https://www.google.com/maps/search/Ugly+Donuts+Corn+Dogs+' + encodeURIComponent((d.name || '') + ' ' + (d.city || '')));
-    const photo = d.photo ? '<img src="' + imgUrl(d.photo, 1200) + '" alt="' + attrEscape(d.name || '') + '">' : '<div class="location-detail-photo-placeholder">' + (d.name || '') + '</div>';
+    const photo = d.photo ? '<img src="' + imgUrl(d.photo, 1200) + '" alt="' + attrEscape(d.name || '') + '">' : '<div class="location-detail-photo-placeholder">' + escapeHtml(d.name || '') + '</div>';
     let meta = '<div><strong>Type</strong>' + (d.store_type || '') + '</div>';
     if (d.address) meta += '<div><strong>Address</strong>' + escapeHtml(storeAddressText(d)) + '</div>';
     if (d.phone) meta += '<div><strong>Phone</strong><a href="tel:' + e164(d.phone).replace(/-/g, '') + '">' + escapeHtml(String(d.phone)) + '</a></div>';
     if (d.hours) meta += '<div><strong>Hours</strong>' + String(d.hours).replace(/\n/g, '<br>') + '</div>';
     return '<div class="location-detail"><div class="location-detail-photo">' + photo + '</div>' +
-      '<div class="location-detail-info"><div class="tag">' + tag + '</div><h2><a href="' + storeUrl + '">' + (d.name || '') + '</a></h2>' +
+      '<div class="location-detail-info"><div class="tag">' + tag + '</div><h2><a href="' + storeUrl + '">' + escapeHtml(d.name || '') + '</a></h2>' +
       '<div class="city">' + (d.city || '') + (d.state ? ', ' + d.state : '') + '</div>' +
       '<div class="location-detail-meta">' + meta + '</div>' +
       '<div class="location-detail-actions"><a href="' + storeUrl + '" class="btn btn-outline">Store Details</a>' +
@@ -918,6 +975,30 @@ console.log('[ok]   FAQ internal links + sitemap entry');
 
   const newUrls = [];
 
+  // Reserve hub and editorial titles before allocating fallbacks, regardless of file order.
+  const hubTitles = new Map();
+  for (const [ss, stores] of Object.entries(byState)) {
+    const state = stateName(stores[0].data.state);
+    const full = 'Korean Corn Dogs & Donuts in ' + state;
+    hubTitles.set(ss, uniqueTitle(full.length <= titleBudget ? full : state + ' Locations', 'Locations'));
+  }
+  for (const {slug} of items) {
+    const store = (GEO.stores || {})[slug];
+    if (store) usedTitles.add((store.title + titleSuffix).toLowerCase());
+  }
+
+  function storeTitle(d) {
+    const name = String(d.name).trim();
+    const city = String(d.city || '').trim();
+    const place = city && city.toLowerCase() !== name.toLowerCase() ? name + ', ' + city : name;
+    const region = d.state ? ', ' + d.state : '';
+    const local = place + region;
+    const full = local + ' | Korean Corn Dogs & Donuts';
+    const candidates = [full, local, name + region, city + region];
+    const phrase = candidates.find(t => t.length <= titleBudget && t !== region);
+    return uniqueTitle(phrase || place, 'Store', phrase === full ? local : '');
+  }
+
   // ---- store pages ----
   items.forEach(function (it) {
     const d = it.data, ss = stateSlug(d.state), sn = stateName(d.state);
@@ -993,7 +1074,7 @@ console.log('[ok]   FAQ internal links + sitemap entry');
     };
 
     const page = fillShell({
-      title: geoStore ? escapeHtml(geoStore.title + ' | Ugly Donuts') : (d.name || '') + ' | Korean Corn Dogs &amp; Donuts in ' + escapeHtml(d.city || sn) + ' | Ugly Donuts',
+      title: attrEscape(geoStore ? geoStore.title + titleSuffix : storeTitle(d)),
       canonical: canonical,
       // Under 155 characters even with the longest address, so search results show it whole.
       description: geoStore ? metaDesc(geoStore.meta) : metaDesc('Ugly Donuts & Corn Dogs, ' + (storeAddressText(d) || ((d.city || sn) + ', ' + sn)) + '. Korean corn dogs and handmade donuts, fried to order in 100% avocado oil.'),
@@ -1035,7 +1116,7 @@ console.log('[ok]   FAQ internal links + sitemap entry');
       ]
     };
     const page = fillShell({
-      title: 'Korean Corn Dogs &amp; Donuts in ' + escapeHtml(sn) + ' | Ugly Donuts',
+      title: attrEscape(hubTitles.get(ss)),
       canonical: canonical,
       description: 'Ugly Donuts & Corn Dogs locations in ' + sn + '. Korean corn dogs made to order and handmade donuts, fresh at every store.',
       eyebrow: '<a href="/locations.html">Locations</a>',
@@ -1111,6 +1192,16 @@ function imgDims(buf) {
     }
     return null;
 }
+// Shared with card renderers via step 10b. Preserve any reel version parameter.
+function responsive(url, sizes, quality) {
+  if (!url.startsWith('/.netlify/images?') || !/&w=\d+/.test(url)) return '';
+  const max = Number(url.match(/&w=(\d+)/)[1]);
+  if (max < 400) return '';
+  const widths = [240, 400, 640, 800, 1000].filter(w => w < max).concat(max);
+  const candidates = widths.map(w => url.replace(/&w=\d+/, '&w=' + w) + (quality ? '&q=' + quality : '') + ' ' + w + 'w');
+  return ' srcset="' + candidates.join(', ') + '" sizes="' + sizes + '"';
+}
+
 function imgSrcDims(src) {
     if (/^data:image\//.test(src)) {
       var b64 = src.split(',')[1] || '';
@@ -1152,15 +1243,30 @@ function imgSrcDims(src) {
       return '<img';
     });
     html = html.replace(/<img\b[^>]*>/g, function (tag) {
-      if (/\bwidth\s*=/.test(tag) || /aspect-ratio/.test(tag)) return tag;
-      var m = tag.match(/\bsrc\s*=\s*"([^"]+)"/) || tag.match(/\bsrc\s*=\s*'([^']+)'/);
-      if (!m) return tag;
-      var d = srcDims(m[1]);
-      if (!d || !d.w || !d.h) return tag;
-      changed = true; injected++;
-      var ar = 'aspect-ratio:' + d.w + '/' + d.h;
-      if (/\bstyle\s*=\s*"/.test(tag)) return tag.replace(/\bstyle\s*=\s*"/, 'style="' + ar + ';');
-      return tag.replace(/<img\b/, '<img style="' + ar + '"');
+      const match = tag.match(/\bsrc="([^"]+)"/);
+      if (!match || /srcset=|wordmark-|fetchpriority=/.test(tag)) return tag;
+      let url = match[1];
+      if (/^\/(uploads|images)\//.test(url)) url = imgUrl(url, 1200);
+      if (!url.startsWith('/.netlify/images?')) return tag;
+      const dims = srcDims(url);
+      if (!dims) return tag;
+      const reel = /class="shot-/.test(tag);
+      const article = rel.startsWith('journal/');
+      const tile = rel === 'index.html' && /alt="(?:Handmade donuts|Korean corn dogs)"/.test(tag);
+      const sizes = reel ? '(max-width: 700px) 800px, 100vw'
+        // Landscape photos cover 3:4 cards, so the full image spans about twice the card.
+        : tile ? '(max-width: 880px) 205vw, 900px'
+        : article || /^(story|franchise|careers|contact|catering)\.html$/.test(rel) ? '(max-width: 980px) 100vw, 920px'
+        : rel === 'menu.html' ? '(max-width: 700px) 40vw, 200px'
+        : rel === 'locations.html' ? '(max-width: 800px) 100vw, 600px'
+        : '(max-width: 700px) 100vw, 420px';
+      const quality = rel === 'menu.html' ? 65 : rel === 'index.html' ? 70 : null;
+      let attrs = responsive(url, sizes, quality);
+      if (!/\bwidth=/.test(tag)) attrs += ' width="' + dims.w + '" height="' + dims.h + '"';
+      if (!/loading=/.test(tag)) attrs += ' loading="lazy"';
+      changed = true;
+      injected++;
+      return tag.replace(match[0], () => 'src="' + url + '"' + attrs);
     });
     if (changed) { fs.writeFileSync(fp, html); files++; }
   });
@@ -1179,7 +1285,7 @@ function imgSrcDims(src) {
 // blob small. See arAttr() in those pages.
 // ---------------------------------------------------------------------------
 (function () {
-  const AR_PAGES = ['index.html', 'menu.html', 'journal.html', 'locations.html'];
+  const AR_PAGES = ['index.html', 'menu.html', 'journal.html', 'locations.html', 'article.html'];
   const map = {};
   ['content/menu', 'content/articles', 'content/locations'].forEach(function (dir) {
     if (!fs.existsSync(path.join(ROOT, dir))) return;
@@ -1191,13 +1297,13 @@ function imgSrcDims(src) {
       });
     });
   });
-  const payload = '<script type="application/json" id="img-ar">' + JSON.stringify(map) + '<\/script>';
+  const payload = '<script>' + responsive.toString() + '</script><script type="application/json" id="img-ar">' + JSON.stringify(map) + '<\/script>';
   let pages = 0;
   AR_PAGES.forEach(function (f) {
     const fp = path.join(ROOT, f);
     if (!fs.existsSync(fp)) return;
     const html = fs.readFileSync(fp, 'utf8');
-    const out = injectBetween(html, '<!--AUTO-IMG-AR:START-->', '<!--AUTO-IMG-AR:END-->', payload);
+    const out = injectBetween(html, '<!--AUTO-IMG-AR:START-->', '<!--AUTO-IMG-AR:END-->', payload, '</head>');
     if (out !== html) { fs.writeFileSync(fp, out); pages++; }
   });
   console.log('[ok]   client CLS map: ' + Object.keys(map).length + ' images, ' + pages + ' pages updated');
@@ -1210,7 +1316,46 @@ function imgSrcDims(src) {
 // ("inKind Rewards") lets anyone reopen it on demand. Idempotent.
 // ---------------------------------------------------------------------------
 (function () {
-  var LOADER = '<!--INKIND:START--><script>(function(){function load(){if(document.getElementById(\'inkind-js\'))return;var s=document.createElement(\'script\');s.id=\'inkind-js\';s.src=\'https://inkindscript.com/inkind.js\';s.async=true;document.head.appendChild(s);}try{if(!localStorage.getItem(\'ud_inkind_seen\')){localStorage.setItem(\'ud_inkind_seen\',\'1\');load();}}catch(e){load();}window.udShowInkind=function(ev){if(ev&&ev.preventDefault)ev.preventDefault();try{localStorage.removeItem(\'ud_inkind_seen\');}catch(e){}if(document.getElementById(\'inkind-js\')){location.reload();}else{try{localStorage.setItem(\'ud_inkind_seen\',\'1\');}catch(e){}load();}return false;};})();</script><!--INKIND:END-->';
+  function rewards() {
+    function load() {
+      if (document.getElementById('inkind-js')) return;
+      const script = document.createElement('script');
+      script.id = 'inkind-js';
+      script.src = 'https://inkindscript.com/inkind.js';
+      script.async = true;
+      script.onload = () => {
+        try { localStorage.setItem('ud_inkind_seen', '1'); } catch (_) {}
+      };
+      script.onerror = () => script.remove();
+      document.head.appendChild(script);
+    }
+    function automatic() {
+      try { if (localStorage.getItem('ud_inkind_seen')) return; } catch (_) {}
+      load();
+    }
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        if (window.requestIdleCallback) window.requestIdleCallback(automatic, {timeout: 2000});
+        else automatic();
+      }, 2500);
+    }, {once: true});
+    window.udShowInkind = function (event) {
+      event.preventDefault();
+      if (document.getElementById('inkind-js')) {
+        // The widget has no reopen API. Remember this explicit request across reload.
+        try { sessionStorage.setItem('ud_inkind_reopen', '1'); } catch (_) {}
+        location.reload();
+      } else load();
+      return false;
+    };
+    try {
+      if (sessionStorage.getItem('ud_inkind_reopen')) {
+        sessionStorage.removeItem('ud_inkind_reopen');
+        load();
+      }
+    } catch (_) {}
+  }
+  const LOADER = '<!--INKIND:START--><script>(' + rewards.toString() + ')();</script><!--INKIND:END-->';
   var PLAIN = /\s*<script src="https:\/\/inkindscript\.com\/inkind\.js" async><\/script>/g;
   var FOOTER_LI = '<li><a href="#" onclick="return udShowInkind(event)">inKind Rewards</a></li>';
   var pages = fs.readdirSync(ROOT).filter(function (f) { return /\.html$/.test(f); });
@@ -1232,6 +1377,7 @@ function imgSrcDims(src) {
     var before = html;
     // migrate: remove old unconditional tag if present
     html = html.replace(PLAIN, '');
+    html = html.replace(/<!--INKIND:START-->[\s\S]*?<!--INKIND:END-->/, () => LOADER);
     // ensure loader
     if (html.indexOf('INKIND:START') === -1 && html.indexOf('</head>') !== -1) {
       html = html.replace('</head>', '  ' + LOADER + '\n</head>');
