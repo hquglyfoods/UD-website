@@ -18,4 +18,4 @@ Here is what changed in our own records. Before Wevree, 2 to 3 staff changed or 
 
 Because it is all in one app, we cancelled the other staff apps we had been paying for. For stores our size, Wevree did not add a cost burden. Paying for one app instead of several is how we spend less.
 
-Every Wevree plan includes every feature with no add-on fees. Wevree is Free forever for 1 location with up to 5 staff (owner excluded), or Pro at $49 a month per location for unlimited staff ($39 a month billed annually, $468 a year).
+Every Wevree subscription includes every feature with no add-on fees. Wevree is Free forever for 1 location with up to 5 staff (owner excluded), or Pro at $49 a month per location for unlimited staff ($469 a year billed annually, about $39 a month).
