@@ -1,36 +1,138 @@
 {
-  "2026-05-24-meet-the-viral-hit-the-dubai-chocolate-donut": "Dubai Chocolate Donut: Meet the Viral Hit",
-  "2026-05-24-warning-this-corn-dog-is-seriously-addictive": "Hot Cheetos Corn Dog: Fiery and Cheesy",
-  "2026-05-30-welcome-spring-with-our-matcha-strawberry-seasonal-collection": "Spring Matcha and Strawberry Collection",
-  "2026-06-27-best-korean-corn-dogs-near-american-dream-mall": "Korean Corn Dogs at American Dream Mall",
-  "2026-06-27-made-to-order-vs-pre-made-donuts-why-fresh-matters": "Made-to-Order vs Pre-Made Donuts",
-  "2026-06-27-the-history-of-korean-corn-dogs-from-korea-to-america": "Korean Corn Dog History: From Korea to America",
-  "2026-10-16-inside-our-batter-crispy-korean-corn-dog-shell": "Crispy Korean Corn Dogs: Inside Our Batter",
-  "2026-10-19-fall-seasonal-menu-blue-takis-corn-dog-pb-donuts": "Fall Menu: Blue Takis Dog and PB Donuts",
-  "2026-10-22-korean-corn-dog-fillings-guide": "Korean Corn Dog Fillings: Sausage or Cheese?",
-  "2026-10-28-how-to-sauce-a-korean-corn-dog": "How to Sauce a Korean Corn Dog",
-  "2026-10-31-how-to-reheat-a-korean-corn-dog": "How to Reheat a Korean Corn Dog So It Crisps",
-  "2026-11-01-spicy-korean-corn-dogs-guide": "Spicy Korean Corn Dogs: Hot Cheetos to Buldak",
-  "2026-11-04-ice-cream-donuts-guide": "Ice Cream Donuts: Hot Donut, Cold Ice Cream",
-  "2026-11-07-filled-donuts-guide": "Filled Donuts: Nutella, Oreo or Milk Cream?",
-  "2026-11-10-topped-corn-dogs-guide": "Topped Corn Dogs: New Yorker, Guac or Pizza?",
-  "2026-11-13-classic-korean-corn-dogs-guide": "Classic Korean Corn Dogs: A Guide",
-  "2026-11-16-first-time-order-guide": "First Visit: What to Order for 1, 2 or 4",
-  "2026-11-18-fairly-evaluate-hourly-staff-across-stores": "Fair Hourly Staff Reviews Across Stores",
-  "2026-11-19-corn-dog-donut-pairing-guide": "How to Pair Corn Dogs and Donuts",
-  "2026-11-23-bring-ugly-to-friendsgiving-corn-dogs-and-donuts-for-the-holiday-table": "Friendsgiving Corn Dogs and Donuts",
-  "2026-11-25-eating-plant-based-at-ugly-vegan-doughs-and-a-plant-based-corn-dog": "Vegan Doughs and a Plant-Based Corn Dog",
-  "2026-11-28-bringing-kids-to-ugly-donuts-a-family-guide-to-corn-dogs-and-donuts": "Corn Dogs and Donuts with Kids: A Family Guide",
-  "2026-12-01-boba-at-ugly-what-to-sip-with-your-corn-dog-and-donut": "Boba Pairings for Corn Dogs and Donuts",
-  "2026-12-04-give-ugly-this-holiday-season-donut-boxes-and-corn-dogs-worth-gifting": "Holiday Gifts: Donut Boxes and Corn Dogs",
-  "2026-12-07-game-day-at-ugly-corn-dogs-donuts-and-drinks-for-the-watch-party": "Game Day Corn Dogs, Donuts and Drinks",
-  "2026-12-10-lunch-break-at-ugly-a-corn-dog-donut-and-drink-for-the-workday": "Workday Lunch: A Corn Dog, Donut and Drink",
-  "2026-12-13-date-night-at-ugly-corn-dogs-donuts-and-boba-for-two": "Date Night: Corn Dogs, Donuts and Boba for Two",
-  "2026-12-16-winter-at-ugly-warm-corn-dogs-cozy-donuts-and-rich-sips-for-cold-days": "Winter Corn Dogs, Donuts and Cozy Drinks",
-  "2026-12-19-new-years-eve-at-ugly-corn-dogs-donuts-and-sparkling-sips-for-the-countdown": "New Year's Eve Corn Dogs, Donuts and Drinks",
-  "2026-12-22-ugnuts-and-ugbites-at-ugly-a-guide-to-our-chewy-korean-twisted-donuts": "Korean Twisted Donuts: Ugnuts and Ugbites",
-  "2026-12-23-we-moved-our-scheduling-to-wevree-and-cut-the-other-staff-apps": "How We Switched Staff Scheduling to Wevree",
-  "2026-12-25-birthday-at-ugly-corn-dogs-donuts-and-boba-for-the-celebration": "Birthday Corn Dogs, Donuts and Boba",
-  "2026-12-28-smoothies-at-ugly-five-blends-to-sip-with-your-corn-dog-and-donut": "Five Smoothies for Corn Dogs and Donuts",
-  "2026-12-31-coco-sips-at-ugly-five-coconut-milk-drinks-to-pair-with-your-corn-dog": "Coco Sips: Five Coconut Milk Drinks"
+  "2026-05-24-meet-the-viral-hit-the-dubai-chocolate-donut": {
+    "headline": "Meet the Viral Hit: The Dubai Chocolate Donut",
+    "short": "Dubai Chocolate Donut: Meet the Viral Hit"
+  },
+  "2026-05-24-warning-this-corn-dog-is-seriously-addictive": {
+    "headline": "Warning: This Corn Dog Is Seriously Addictive",
+    "short": "Hot Cheetos Corn Dog: Fiery and Cheesy"
+  },
+  "2026-05-30-welcome-spring-with-our-matcha-strawberry-seasonal-collection": {
+    "headline": "Welcome Spring with Our Matcha Strawberry Seasonal Collection",
+    "short": "Spring Matcha and Strawberry Collection"
+  },
+  "2026-06-27-best-korean-corn-dogs-near-american-dream-mall": {
+    "headline": "Best Korean Corn Dogs in the American Dream Mall",
+    "short": "Korean Corn Dogs at American Dream Mall"
+  },
+  "2026-06-27-made-to-order-vs-pre-made-donuts-why-fresh-matters": {
+    "headline": "Made-to-Order vs Pre-Made Donuts: Why Fresh Matters",
+    "short": "Made-to-Order vs Pre-Made Donuts"
+  },
+  "2026-06-27-the-history-of-korean-corn-dogs-from-korea-to-america": {
+    "headline": "The History of Korean Corn Dogs: From Korea to America",
+    "short": "Korean Corn Dog History: From Korea to America"
+  },
+  "2026-10-16-inside-our-batter-crispy-korean-corn-dog-shell": {
+    "headline": "Inside Our Batter: How We Get That Crispy Korean Corn Dog Shell",
+    "short": "Crispy Korean Corn Dogs: Inside Our Batter"
+  },
+  "2026-10-19-fall-seasonal-menu-blue-takis-corn-dog-pb-donuts": {
+    "headline": "Fall Seasonal Menu: The Blue Takis Corn Dog and Two Peanut Butter Donuts",
+    "short": "Fall Menu: Blue Takis Dog and PB Donuts"
+  },
+  "2026-10-22-korean-corn-dog-fillings-guide": {
+    "headline": "Sausage, Mozzarella or Half and Half? Picking Your Korean Corn Dog Filling",
+    "short": "Korean Corn Dog Fillings: Sausage or Cheese?"
+  },
+  "2026-10-28-how-to-sauce-a-korean-corn-dog": {
+    "headline": "Sugar, Ketchup or Both? How to Sauce a Korean Corn Dog",
+    "short": "How to Sauce a Korean Corn Dog"
+  },
+  "2026-10-31-how-to-reheat-a-korean-corn-dog": {
+    "headline": "Leftover Korean Corn Dog? How to Reheat It So It Stays Crispy",
+    "short": "How to Reheat a Korean Corn Dog So It Crisps"
+  },
+  "2026-11-01-spicy-korean-corn-dogs-guide": {
+    "headline": "Hot Cheetos, Buldak or Dynamite? A Guide to Our Spicy Korean Corn Dogs",
+    "short": "Spicy Korean Corn Dogs: Hot Cheetos to Buldak"
+  },
+  "2026-11-04-ice-cream-donuts-guide": {
+    "headline": "Hot Donut, Cold Ice Cream: A Guide to Our Ice Cream Donuts",
+    "short": "Ice Cream Donuts: Hot Donut, Cold Ice Cream"
+  },
+  "2026-11-07-filled-donuts-guide": {
+    "headline": "Nutella, Oreo or Milk Cream? A Guide to Our Filled Donuts",
+    "short": "Filled Donuts: Nutella, Oreo or Milk Cream?"
+  },
+  "2026-11-10-topped-corn-dogs-guide": {
+    "headline": "New Yorker, Guac or Pizza? A Guide to Our Topped Corn Dogs",
+    "short": "Topped Corn Dogs: New Yorker, Guac or Pizza?"
+  },
+  "2026-11-13-classic-korean-corn-dogs-guide": {
+    "headline": "Original, Potato, Sweet Potato or Nude? A Guide to Our Classic Corn Dogs",
+    "short": "Classic Korean Corn Dogs: A Guide"
+  },
+  "2026-11-16-first-time-order-guide": {
+    "headline": "First Time at Ugly Donuts & Corn Dogs? What to Order for 1, 2 or 4 People",
+    "short": "First Visit: What to Order for 1, 2 or 4"
+  },
+  "2026-11-18-fairly-evaluate-hourly-staff-across-stores": {
+    "headline": "How We Fairly Evaluate Hourly Staff Across Our Stores",
+    "short": "Fair Hourly Staff Reviews Across Stores"
+  },
+  "2026-11-19-corn-dog-donut-pairing-guide": {
+    "headline": "Sweet and Savory: How to Pair a Corn Dog with the Right Donut",
+    "short": "How to Pair Corn Dogs and Donuts"
+  },
+  "2026-11-23-bring-ugly-to-friendsgiving-corn-dogs-and-donuts-for-the-holiday-table": {
+    "headline": "Bring Ugly to Friendsgiving: Corn Dogs and Donuts for the Holiday Table",
+    "short": "Friendsgiving Corn Dogs and Donuts"
+  },
+  "2026-11-25-eating-plant-based-at-ugly-vegan-doughs-and-a-plant-based-corn-dog": {
+    "headline": "Eating Plant Based at Ugly: Vegan Doughs and a Plant Based Corn Dog",
+    "short": "Vegan Doughs and a Plant-Based Corn Dog"
+  },
+  "2026-11-28-bringing-kids-to-ugly-donuts-a-family-guide-to-corn-dogs-and-donuts": {
+    "headline": "Bringing Kids to Ugly Donuts: A Family Guide to Corn Dogs and Donuts",
+    "short": "Corn Dogs and Donuts with Kids: A Family Guide"
+  },
+  "2026-12-01-boba-at-ugly-what-to-sip-with-your-corn-dog-and-donut": {
+    "headline": "Boba at Ugly: What to Sip with Your Corn Dog and Donut",
+    "short": "Boba Pairings for Corn Dogs and Donuts"
+  },
+  "2026-12-04-give-ugly-this-holiday-season-donut-boxes-and-corn-dogs-worth-gifting": {
+    "headline": "Give Ugly This Holiday Season: Donut Boxes and Corn Dogs Worth Gifting",
+    "short": "Holiday Gifts: Donut Boxes and Corn Dogs"
+  },
+  "2026-12-07-game-day-at-ugly-corn-dogs-donuts-and-drinks-for-the-watch-party": {
+    "headline": "Game Day at Ugly: Corn Dogs, Donuts and Drinks for the Watch Party",
+    "short": "Game Day Corn Dogs, Donuts and Drinks"
+  },
+  "2026-12-10-lunch-break-at-ugly-a-corn-dog-donut-and-drink-for-the-workday": {
+    "headline": "Lunch Break at Ugly: A Corn Dog, Donut and Drink for the Workday",
+    "short": "Workday Lunch: A Corn Dog, Donut and Drink"
+  },
+  "2026-12-13-date-night-at-ugly-corn-dogs-donuts-and-boba-for-two": {
+    "headline": "Date Night at Ugly: Corn Dogs, Donuts and Boba for Two",
+    "short": "Date Night: Corn Dogs, Donuts and Boba for Two"
+  },
+  "2026-12-16-winter-at-ugly-warm-corn-dogs-cozy-donuts-and-rich-sips-for-cold-days": {
+    "headline": "Winter at Ugly: Warm Corn Dogs, Cozy Donuts and Rich Sips for Cold Days",
+    "short": "Winter Corn Dogs, Donuts and Cozy Drinks"
+  },
+  "2026-12-19-new-years-eve-at-ugly-corn-dogs-donuts-and-sparkling-sips-for-the-countdown": {
+    "headline": "New Year's Eve at Ugly: Corn Dogs, Donuts and Sparkling Sips for the Countdown",
+    "short": "New Year's Eve Corn Dogs, Donuts and Drinks"
+  },
+  "2026-12-22-ugnuts-and-ugbites-at-ugly-a-guide-to-our-chewy-korean-twisted-donuts": {
+    "headline": "Ugnuts and Ugbites at Ugly: A Guide to Our Chewy Korean Twisted Donuts",
+    "short": "Korean Twisted Donuts: Ugnuts and Ugbites"
+  },
+  "2026-12-23-we-moved-our-scheduling-to-wevree-and-cut-the-other-staff-apps": {
+    "headline": "We Moved Our Scheduling to Wevree, and Cut the Other Staff Apps",
+    "short": "How We Switched Staff Scheduling to Wevree"
+  },
+  "2026-12-25-birthday-at-ugly-corn-dogs-donuts-and-boba-for-the-celebration": {
+    "headline": "Birthday at Ugly: Corn Dogs, Donuts and Boba for the Celebration",
+    "short": "Birthday Corn Dogs, Donuts and Boba"
+  },
+  "2026-12-28-smoothies-at-ugly-five-blends-to-sip-with-your-corn-dog-and-donut": {
+    "headline": "Smoothies at Ugly: Five Blends to Sip with Your Corn Dog and Donut",
+    "short": "Five Smoothies for Corn Dogs and Donuts"
+  },
+  "2026-12-31-coco-sips-at-ugly-five-coconut-milk-drinks-to-pair-with-your-corn-dog": {
+    "headline": "Coco Sips at Ugly: Five Coconut Milk Drinks to Pair with Your Corn Dog",
+    "short": "Coco Sips: Five Coconut Milk Drinks"
+  }
 }

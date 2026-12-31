@@ -722,7 +722,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     if(!v) return '';
     var dims = v.split('/');
     return ' width="' + dims[0] + '" height="' + dims[1] + '"' +
-      responsive(imgUrl(src, width), '(max-width: 700px) 40vw, 200px');
+      responsive(imgUrl(src, width), '(max-width: 700px) 40vw, 200px', 65);
   }
   // Netlify's image CDN resizes and re-encodes on the fly, so a 2 MB CMS upload
   // reaches a phone as ~100 KB. Mirrors imgUrl() in build-index.js: keep identical.

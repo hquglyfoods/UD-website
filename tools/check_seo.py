@@ -30,6 +30,8 @@ class Outline(HTMLParser):
 
 
 def problems(title, levels):
+    if not title.strip().endswith(" | Ugly Donuts"):
+        yield "missing brand suffix"
     if not 0 < len(title.strip()) <= 60:
         yield f'title length {len(title)}'
     if not levels or levels[0] != 1:

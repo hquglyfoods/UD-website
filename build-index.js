@@ -360,17 +360,27 @@ const shortTitles = require('./tools/article-titles.json');
 const articleTitles = Object.create(null);
 const usedTitles = new Set();
 for (const {slug, data} of articles) {
-  const phrase = (shortTitles[slug] || String(data.seo_title || data.title)).trim().replace(/\s+/g, ' ');
+  const entry = shortTitles[slug];
+  const curated = entry && entry.headline === data.title ? entry.short : '';
+  const phrase = (String(data.seo_title || '').trim() || curated || String(data.title))
+    .trim().replace(/\s+/g, ' ').replace(/\s*\| Ugly Donuts$/i, '');
   const suffix = ' | Ugly Donuts';
   for (let n = 1; ; n++) {
     const ending = (n === 1 ? '' : ' (' + n + ')') + suffix;
     const limit = 60 - ending.length;
     let text = phrase;
     if (text.length > limit) {
-      const lead = phrase.split(/[:|–—]|\s-\s/)[0].trim();
+      text = phrase.replace(/^(?:the )?(?:ultimate|complete|essential) guide to /i, '')
+        .replace(/^./, c => c.toUpperCase());
+    }
+    if (text.length > limit) {
+      const lead = text.split(/[:|–—]|\s-\s/)[0].trim();
       text = lead.length >= 20 && lead.length <= limit
-        ? lead : phrase.slice(0, limit + 1).replace(/\s*\S*$/, '');
-      text = text.replace(/(?:\s+(?:and|or|the|a|an|to|for|of|with|in|at|on|very|our|your|from|by))+$/i, '');
+        ? lead : text.slice(0, limit + 1).replace(/\s+\S*$/, '');
+      if (text.length > limit) {
+        text = Array.from(text).slice(0, limit - 1).join('').slice(0, limit - 1).replace(/[\uD800-\uDBFF]$/, '') + '…';
+      }
+      text = text.replace(/(?:\s+(?:and|or|the|a|an|to|for|of|with|in|at|on|very|our|your|from|by|about|into|is|are|you|can|how|why|this|these))+$/i, '');
     }
     text = text.replace(/[\s,;:|/–—-]+$/, '');
     const title = (text || 'Journal') + ending;
@@ -401,7 +411,7 @@ if (fs.existsSync(APATH)) {
     const d = it.data;
     const url = SITE + articleUrlPath(it.slug);
     const bodyHtml = markdownToHtml(it.body || '');
-    const cover = d.cover ? '<div class="article-cover"><img src="' + imgUrl(d.cover, 1200) + '" alt="' + attrEscape(d.title || '') + '"></div>' : '';
+    const cover = d.cover ? '<div class="article-cover"><img loading="eager" src="' + imgUrl(d.cover, 1200) + '" alt="' + attrEscape(d.title || '') + '"></div>' : '';
     const dateStr = formatDate(d.published_date);
     const metaParts = ['<span>' + (d.category || 'Journal') + '</span>'];
     if (dateStr) metaParts.push('<span class="sep">&middot;</span><span class="date">' + dateStr + '</span>');
@@ -427,7 +437,7 @@ if (fs.existsSync(APATH)) {
     let page = template;
     page = page.replace('<div id="article-content">', '<div id="article-content" data-prerendered="true">');
     page = page.replace('<h1 class="article-loading">Loading article...</h1>', baked);
-    page = page.replace('<title>Journal · Ugly Donuts &amp; Corn Dogs</title>',
+    page = page.replace('<title>Journal Article | Ugly Donuts</title>',
       () => '<title>' + attrEscape(articleTitles[it.slug]) + '</title>');
     page = page.replace('<meta name="description" content="Stories from the Ugly Donuts kitchen and beyond.">',
       '<meta name="description" content="' + attrEscape(metaDesc(d.excerpt || '')) + '">');
@@ -1155,12 +1165,12 @@ function imgDims(buf) {
     return null;
 }
 // Shared with card renderers via step 10b. Preserve any reel version parameter.
-function responsive(url, sizes) {
+function responsive(url, sizes, quality) {
   if (!url.startsWith('/.netlify/images?') || !/&w=\d+/.test(url)) return '';
   const max = Number(url.match(/&w=(\d+)/)[1]);
   if (max < 400) return '';
   const widths = [240, 400, 640, 800, 1000].filter(w => w < max).concat(max);
-  const candidates = widths.map(w => url.replace(/&w=\d+/, '&w=' + w) + '&q=78 ' + w + 'w');
+  const candidates = widths.map(w => url.replace(/&w=\d+/, '&w=' + w) + (quality ? '&q=' + quality : '') + ' ' + w + 'w');
   return ' srcset="' + candidates.join(', ') + '" sizes="' + sizes + '"';
 }
 
@@ -1213,15 +1223,19 @@ function imgSrcDims(src) {
       const dims = srcDims(url);
       if (!dims) return tag;
       const reel = /class="shot-/.test(tag);
-      const cover = rel.startsWith('journal/');
+      const article = rel.startsWith('journal/');
+      const tile = rel === 'index.html' && /alt="(?:Handmade donuts|Korean corn dogs)"/.test(tag);
       const sizes = reel ? '(max-width: 700px) 800px, 100vw'
-        : cover || /^(story|franchise|careers|contact|catering)\.html$/.test(rel) ? '(max-width: 980px) 100vw, 920px'
+        // Landscape photos cover 3:4 cards, so the full image spans about twice the card.
+        : tile ? '(max-width: 880px) 205vw, 900px'
+        : article || /^(story|franchise|careers|contact|catering)\.html$/.test(rel) ? '(max-width: 980px) 100vw, 920px'
         : rel === 'menu.html' ? '(max-width: 700px) 40vw, 200px'
         : rel === 'locations.html' ? '(max-width: 800px) 100vw, 600px'
         : '(max-width: 700px) 100vw, 420px';
-      let attrs = responsive(url, sizes);
+      const quality = rel === 'menu.html' ? 65 : rel === 'index.html' ? 70 : null;
+      let attrs = responsive(url, sizes, quality);
       if (!/\bwidth=/.test(tag)) attrs += ' width="' + dims.w + '" height="' + dims.h + '"';
-      if (!/loading=/.test(tag) && !cover) attrs += ' loading="lazy"';
+      if (!/loading=/.test(tag)) attrs += ' loading="lazy"';
       changed = true;
       injected++;
       return tag.replace(match[0], () => 'src="' + url + '"' + attrs);
@@ -1288,7 +1302,6 @@ function imgSrcDims(src) {
       document.head.appendChild(script);
     }
     function automatic() {
-      if (navigator.globalPrivacyControl || /(?:^|;\s*)ud_cookie_consent=declined/.test(document.cookie)) return;
       try { if (localStorage.getItem('ud_inkind_seen')) return; } catch (_) {}
       load();
     }

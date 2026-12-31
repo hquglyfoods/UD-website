@@ -103,6 +103,7 @@ collections:
     sortable_fields: ["published_date", "title"]
     fields:
       - {label: "Title", name: "title", widget: "string", hint: "Headline that appears on the card"}
+      - {label: "SEO title", name: "seo_title", widget: "string", required: false, hint: "Optional. Use up to 46 characters. The site adds | Ugly Donuts."}
       - {label: "Published Date", name: "published_date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false}
       - label: "Category"
         name: "category"

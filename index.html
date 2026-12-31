@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#F5EFE3">
-<title>Ugly Donuts &amp; Corn Dogs | Hot Donuts &amp; Korean Corn Dogs</title>
+<title>Hot Donuts &amp; Korean Corn Dogs | Ugly Donuts</title>
 <meta name="description" content="America's first avocado-oil donut &amp; corn dog brand. Hot donuts and Korean corn dogs made to order at our stores in NY, NJ, and TX.">
 <meta name="keywords" content="Korean corn dog, premium corn dogs, handmade donuts, Hot Cheetos corn dog, avocado oil">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -21,7 +21,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=800" imagesrcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=1200 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800" imagesrcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=1200 1200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Quicksand:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -258,10 +258,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:transparent;col
 
 /* ============ LOCATIONS ============ */
 .findus{padding:120px 0;position:relative;overflow:hidden}
-.findus::before{content:'';position:absolute;inset:0;background-image:url("/.netlify/images?url=%2Fimages%2Fextracted%2Fc984dc687fde.png&w=1440&q=78");background-size:cover;background-position:center;opacity:0.04;pointer-events:none}
+.findus::before{content:'';position:absolute;inset:0;background-image:url("/images/extracted/findus-navy-720.webp");background-size:cover;background-position:center;opacity:0.04;pointer-events:none}
 .findus-inner{position:relative;z-index:2;text-align:center;max-width:780px;margin:0 auto 56px}
 .findus-inner .eyebrow{margin-bottom:20px}
-@media(max-width:700px){.findus::before{background-image:url("/.netlify/images?url=%2Fimages%2Fextracted%2Fc984dc687fde.png&w=800&q=78")}}
 .findus-inner h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-0.025em;margin-bottom:24px}
 .findus-sub{font-size:clamp(15px,1.2vw,17px);color:var(--text-light-soft);line-height:1.65}
 .locations-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative;z-index:2;max-width:1180px;margin:0 auto}
@@ -611,7 +610,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 <!-- HERO -->
 <section class="hero-cine" id="top">
   <div class="hero-cine-media" data-par="0.28">
-    <img style="aspect-ratio:1967/800" width="1967" height="800" src="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=800" srcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&q=78&w=1200 1200w" sizes="100vw" loading="eager" alt="A Hot Cheetos Korean corn dog, freshly fried" fetchpriority="high">
+    <img style="aspect-ratio:1967/800" width="1967" height="800" src="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800" srcset="/.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=480 480w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=800 800w, /.netlify/images?url=%2Fimages%2Fhero%2F01-hot-cheetos.png&w=1200 1200w" sizes="100vw" loading="eager" alt="A Hot Cheetos Korean corn dog, freshly fried" fetchpriority="high">
   </div>
   <div class="hero-cine-veil"></div>
   <div class="hero-cine-dip" id="heroDip"></div>
@@ -957,7 +956,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     if(!v) return '';
     var dims = v.split('/');
     return ' width="' + dims[0] + '" height="' + dims[1] + '"' +
-      responsive(imgUrl(src, width), '(max-width: 700px) 100vw, 420px');
+      responsive(imgUrl(src, width), '(max-width: 700px) 100vw, 420px', 70);
   }
   // Netlify's image CDN resizes and re-encodes on the fly, so a 2 MB CMS upload
   // reaches a phone as ~100 KB. Mirrors imgUrl() in build-index.js: keep identical.
@@ -1206,23 +1205,26 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   }
   sizeReel();
 
+  var pars = document.querySelectorAll('[data-par]');
   function frame(){
     ticking = false;
     var y = window.scrollY || window.pageYOffset;
     var sh = stageH();
     var vh = window.innerHeight;
 
-    dip.style.opacity = clamp(y / ((hero ? hero.offsetHeight : sh) * 0.85)).toFixed(3);
+    // Read geometry together before changing opacity or transforms.
+    var rt = reel.getBoundingClientRect();
+    var heroHeight = hero ? hero.offsetHeight : sh;
+    var rects = Array.from(pars, function(el){ return el.getBoundingClientRect(); });
+    dip.style.opacity = clamp(y / (heroHeight * 0.85)).toFixed(3);
 
-    var pars = document.querySelectorAll('[data-par]');
     for (var i = 0; i < pars.length; i++){
-      var el = pars[i], r = el.getBoundingClientRect();
+      var el = pars[i], r = rects[i];
       if (r.bottom < -200 || r.top > vh + 200) continue;
       var mid = (r.top + r.height / 2 - vh / 2) / vh;
       el.style.transform = 'translate3d(0,' + (mid * parseFloat(el.getAttribute('data-par')) * 100).toFixed(2) + 'px,0)';
     }
 
-    var rt = reel.getBoundingClientRect();
     reelIn.style.opacity = clamp(rt.top / (sh * 0.8)).toFixed(3);
     if (rt.top <= 0 && rt.bottom >= sh){
       if (!lit){ lit = true; wasPinned = true; shots[BEAT_SHOT[active]].classList.add('on'); lines[BEAT_LINE[active]].classList.add('on'); enter(BEAT_SHOT[active]); }
