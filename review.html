@@ -610,6 +610,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 </style>
 <style>@media(min-width:961px){.nav-left{gap:clamp(8px,calc((100vw - 920px) / 6),32px)}.nav-left > .nav-link{white-space:nowrap}}@media(min-width:961px) and (max-width:1300px){.nav-more-menu,.nav-more.open .nav-more-menu{left:auto;right:0;transform:none}}</style>
 <style>.nav-more:not(.open) .nav-more-menu { display: none !important; }</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 <a href="#main-content" class="skip-to-content">Skip to content</a>
@@ -904,7 +905,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 .ud-cookie-text a{color:var(--orange-light,#CE5512);text-decoration:underline;text-underline-offset:2px}
 .ud-cookie-text a:hover{color:#fff}
 .ud-cookie-actions{display:flex;gap:12px;flex-shrink:0}
-.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:40px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
+.ud-cookie-btn{font-family:var(--sans,'Quicksand',sans-serif);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:11px 22px;border-radius:9px;min-height:44px;border:none;cursor:pointer;transition:background 0.2s,border-color 0.2s,color 0.2s}
 .ud-cookie-decline{background:transparent;color:rgba(245,239,227,0.9);border:1px solid rgba(245,239,227,0.4)}
 .ud-cookie-decline:hover{border-color:rgba(245,239,227,0.9);color:#fff}
 .ud-cookie-accept{background:var(--orange,#B8470C);color:#fff}
@@ -948,7 +949,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
   // Only called when the visitor has affirmatively accepted and GPC is off.
   function enableNonEssential(){
     if(gpc){return;}
-    // TODO: initialize Google Analytics / Meta Pixel here, e.g.:
+    // Analytics integrations remain inactive.
     // gtag('consent','update',{analytics_storage:'granted'});
     // window._udAnalyticsEnabled = true;
   }

@@ -21,6 +21,7 @@
  */
 
 const fs = require('fs');
+const menuDescription = require('./js/menu-copy');
 const path = require('path');
 
 const ROOT = __dirname;
@@ -568,7 +569,7 @@ if (fs.existsSync(JPATH)) {
     return '<a href="/menu.html" class="menu-card"><div class="menu-card-photo">' + photo + '</div>' +
       '<div class="menu-card-cat">' + escapeHtml(d.category || '') + '</div>' +
       '<h3 class="menu-card-name">' + escapeHtml(d.name || '') + '</h3>' +
-      '<p class="menu-card-desc">' + escapeHtml(d.description || '') + '</p></a>';
+      '<p class="menu-card-desc">' + escapeHtml(menuDescription(d.description)) + '</p></a>';
   }).join('\n');
 
   const jpick = articles.slice(0, 3);
@@ -618,7 +619,7 @@ if (fs.existsSync(MPATH)) {
     const d = it.data;
     const photo = d.photo ? '<img src="' + imgUrl(d.photo, 400) + '" alt="' + attrEscape(d.name || '') + '" loading="lazy">' : '';
     return '<div class="menu-card"><div class="menu-card-text"><h3 class="menu-card-name">' + escapeHtml(d.name || '') + '</h3>' +
-      '<p class="menu-card-desc">' + escapeHtml(d.description || '') + '</p></div>' +
+      '<p class="menu-card-desc">' + escapeHtml(menuDescription(d.description)) + '</p></div>' +
       '<div class="menu-card-photo">' + photo + '</div></div>';
   }
   let grid = '', curCat = null;
@@ -643,7 +644,7 @@ if (fs.existsSync(MPATH)) {
     const cat = it.data.category || 'Other';
     if (!secMap[cat]) { secMap[cat] = []; secOrder.push(cat); }
     const mi = { '@type': 'MenuItem', name: it.data.name || '' };
-    if (it.data.description) mi.description = it.data.description;
+    if (it.data.description) mi.description = menuDescription(it.data.description);
     if (it.data.photo) mi.image = SITE + it.data.photo;
     secMap[cat].push(mi);
   });
