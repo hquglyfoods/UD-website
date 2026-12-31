@@ -91,7 +91,21 @@ button, [role=button], input:is([type=submit],[type=button],[type=reset]),
   .menu-grid .menu-card-photo {grid-row:1/4;align-self:center;margin:0}
   .menu-grid .menu-card-name,.menu-grid .menu-card-cat {margin-bottom:4px}
 }
-.nav.open .nav-left {overflow-y:auto;max-height:calc(100dvh - 100px);gap:4px}
+/* The absolute menu starts at top:100%, just below the current header. */
+.nav.open .nav-left {
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  max-height:calc(100dvh - 100% - var(--cookie-space, 0px));
+  gap:4px;
+}
+body:has(#ud-cookie-banner:not([hidden])) .nav.open .nav-left {
+  --cookie-space:200px;
+}
+@media(max-width:720px) {
+  body:has(#ud-cookie-banner:not([hidden])) .nav.open .nav-left {
+    --cookie-space:calc(120px + env(safe-area-inset-bottom));
+  }
+}
 .nav.open .nav-more-menu {gap:4px}
 .nav.open :is(.nav-link,.nav-more-link) {display:flex;align-items:center;min-height:44px;min-width:44px}
 @media(max-width:480px) {
