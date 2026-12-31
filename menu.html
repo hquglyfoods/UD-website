@@ -732,6 +732,9 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     return '/.netlify/images?url=' + encodeURIComponent(src) + '&w=' + (w || 800);
   }
 
+  function escapeText(value){
+    return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
   function parseFrontmatter(text){
     // Normalize line endings first: (.*)$ below never matches a trailing \r,
     // so a CRLF source file would parse to an empty frontmatter.
@@ -841,11 +844,11 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         function cardHtml(it){
           var heading = cat === 'all' ? 'h3' : 'h2';
           var d = it.data;
-          var photo = d.photo ? '<img'+arAttr(d.photo, 400)+' src="'+imgUrl(d.photo, 400)+'" alt="'+(d.name||'')+'" loading="lazy">' : '';
+          var photo = d.photo ? '<img'+arAttr(d.photo, 400)+' src="'+imgUrl(d.photo, 400)+'" alt="'+escapeText(d.name||'')+'" loading="lazy">' : '';
           return '<div class="menu-card">' +
             '<div class="menu-card-text">' +
-              '<' + heading + ' class="menu-card-name">' + (d.name||'') + '</' + heading + '>' +
-              '<p class="menu-card-desc">' + (d.description||'') + '</p>' +
+              '<' + heading + ' class="menu-card-name">' + escapeText(d.name||'') + '</' + heading + '>' +
+              '<p class="menu-card-desc">' + escapeText(d.description||'') + '</p>' +
             '</div>' +
             '<div class="menu-card-photo">' + photo + '</div>' +
             '</div>';
@@ -859,7 +862,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
             var itemCat = it.data.category || 'Other';
             if(itemCat !== currentCat){
               // 새 카테고리 헤더
-              html += '<div class="menu-cat-header"><h2 class="menu-cat-title">' + itemCat + '</h2></div>';
+              html += '<div class="menu-cat-header"><h2 class="menu-cat-title">' + escapeText(itemCat) + '</h2></div>';
               currentCat = itemCat;
             }
             html += cardHtml(it);

@@ -664,6 +664,9 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
     return '/.netlify/images?url=' + encodeURIComponent(src) + '&w=' + (w || 800);
   }
 
+  function escapeText(value){
+    return String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
   function parseFrontmatter(text){
     // Normalize line endings first: (.*)$ below never matches a trailing \r,
     // so a CRLF source file would parse to an empty frontmatter.
@@ -737,7 +740,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
 
       function buildCardHtml(it){
         var d = it.data;
-        var cover = d.cover ? '<img'+arAttr(d.cover, 800)+' src="'+imgUrl(d.cover, 800)+'" alt="'+(d.title||'')+'" loading="lazy">' : '';
+        var cover = d.cover ? '<img'+arAttr(d.cover, 800)+' src="'+imgUrl(d.cover, 800)+'" alt="'+escapeText(d.title||'')+'" loading="lazy">' : '';
         var slug = it.slug || (d.slug || '');
         /* Extensionless, matching articleUrlPath() in build-index.js. This
            generator re-renders the cards on filter and More, so if it disagrees
@@ -745,8 +748,8 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
         return '<a href="/journal/'+encodeURIComponent(slug)+'" class="journal-page-card">' +
           '<div class="journal-page-card-photo">' + cover + '</div>' +
           '<div class="journal-page-card-meta">' + (d.category||'Journal') + '<span class="sep">&middot;</span>' + (d.read_time||'3 min read') + '</div>' +
-          '<h2>' + (d.title||'') + '</h2>' +
-          '<p>' + (d.excerpt||'') + '</p>' +
+          '<h2>' + escapeText(d.title||'') + '</h2>' +
+          '<p>' + escapeText(d.excerpt||'') + '</p>' +
           '</a>';
       }
 

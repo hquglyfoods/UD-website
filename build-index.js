@@ -359,18 +359,16 @@ function articleUrlPath(slug) { return '/journal/' + slug; }
 const shortTitles = require('./tools/article-titles.json');
 const articleTitles = Object.create(null);
 const usedTitles = new Set();
-for (const {slug, data} of articles) {
-  const entry = shortTitles[slug];
-  const curated = entry && entry.headline === data.title ? entry.short : '';
-  const phrase = (String(data.seo_title || '').trim() || curated || String(data.title))
-    .trim().replace(/\s+/g, ' ').replace(/\s*\| Ugly Donuts$/i, '');
-  const suffix = ' | Ugly Donuts';
+const titleSuffix = ' | Ugly Donuts';
+const titleBudget = 60 - titleSuffix.length;
+function uniqueTitle(value, fallback, compact) {
+  const phrase = value.trim().replace(/\s+/g, ' ').replace(/\s*\| Ugly Donuts$/i, '');
   for (let n = 1; ; n++) {
-    const ending = (n === 1 ? '' : ' (' + n + ')') + suffix;
+    const ending = (n === 1 ? '' : ' (' + n + ')') + titleSuffix;
     const limit = 60 - ending.length;
-    let text = phrase;
+    let text = compact && phrase.length > limit ? compact : phrase;
     if (text.length > limit) {
-      text = phrase.replace(/^(?:the )?(?:ultimate|complete|essential) guide to /i, '')
+      text = text.replace(/^(?:the )?(?:ultimate|complete|essential) guide to /i, '')
         .replace(/^./, c => c.toUpperCase());
     }
     if (text.length > limit) {
@@ -382,13 +380,18 @@ for (const {slug, data} of articles) {
       }
       text = text.replace(/(?:\s+(?:and|or|the|a|an|to|for|of|with|in|at|on|very|our|your|from|by|about|into|is|are|you|can|how|why|this|these))+$/i, '');
     }
-    text = text.replace(/[\s,;:|/–—-]+$/, '');
-    const title = (text || 'Journal') + ending;
+    text = text.replace(/[\s&,;:|/–—-]+$/, '');
+    const title = (text || fallback) + ending;
     if (usedTitles.has(title.toLowerCase())) continue;
     usedTitles.add(title.toLowerCase());
-    articleTitles[slug] = title;
-    break;
+    return title;
   }
+}
+
+for (const {slug, data} of articles) {
+  const entry = shortTitles[slug];
+  const curated = entry && entry.headline === data.title ? entry.short : '';
+  articleTitles[slug] = uniqueTitle(String(data.seo_title || '').trim() || curated || String(data.title), 'Journal');
 }
 
 /* ---- 2a. per-article static pages ---- */
@@ -418,8 +421,8 @@ if (fs.existsSync(APATH)) {
     if (d.read_time) metaParts.push('<span class="sep">&middot;</span><span class="date">' + d.read_time + '</span>');
     const baked =
       '<div class="article-meta">' + metaParts.join('') + '</div>' +
-      '<h1 class="article-title">' + (d.title || 'Untitled') + '</h1>' +
-      (d.excerpt ? '<p class="article-excerpt">' + d.excerpt + '</p>' : '') +
+      '<h1 class="article-title">' + escapeHtml(d.title || 'Untitled') + '</h1>' +
+      (d.excerpt ? '<p class="article-excerpt">' + escapeHtml(d.excerpt) + '</p>' : '') +
       cover +
       '<div class="article-body">' + bodyHtml + '</div>';
 
@@ -501,8 +504,8 @@ if (fs.existsSync(JPATH)) {
       '<div class="journal-page-card-photo">' + coverImg + '</div>' +
       '<div class="journal-page-card-meta">' + (d.category || 'Journal') +
       '<span class="sep">&middot;</span>' + (d.read_time || '3 min read') + '</div>' +
-      '<h2>' + (d.title || '') + '</h2>' +
-      '<p>' + (d.excerpt || '') + '</p></a>';
+      '<h2>' + escapeHtml(d.title || '') + '</h2>' +
+      '<p>' + escapeHtml(d.excerpt || '') + '</p></a>';
   }).join('\n');
   const hasArticles = articles.length > 0;
 
@@ -614,14 +617,14 @@ if (fs.existsSync(MPATH)) {
   function menuCard(it) {
     const d = it.data;
     const photo = d.photo ? '<img src="' + imgUrl(d.photo, 400) + '" alt="' + attrEscape(d.name || '') + '" loading="lazy">' : '';
-    return '<div class="menu-card"><div class="menu-card-text"><h3 class="menu-card-name">' + (d.name || '') + '</h3>' +
-      '<p class="menu-card-desc">' + (d.description || '') + '</p></div>' +
+    return '<div class="menu-card"><div class="menu-card-text"><h3 class="menu-card-name">' + escapeHtml(d.name || '') + '</h3>' +
+      '<p class="menu-card-desc">' + escapeHtml(d.description || '') + '</p></div>' +
       '<div class="menu-card-photo">' + photo + '</div></div>';
   }
   let grid = '', curCat = null;
   items.forEach(function (it) {
     const c = it.data.category || 'Other';
-    if (c !== curCat) { grid += '<div class="menu-cat-header"><h2 class="menu-cat-title">' + c + '</h2></div>'; curCat = c; }
+    if (c !== curCat) { grid += '<div class="menu-cat-header"><h2 class="menu-cat-title">' + escapeHtml(c) + '</h2></div>'; curCat = c; }
     grid += menuCard(it);
   });
   const has = items.length > 0;
@@ -670,13 +673,13 @@ if (fs.existsSync(LPATH)) {
     const storeUrl = '/locations/' + stateSlug(d.state) + '/' + it.slug + '.html';
     const tag = d.store_type === 'Flagship' ? 'Flagship' : (d.state === 'NY' ? 'New York' : d.state === 'TX' ? 'Texas' : d.state === 'NJ' ? 'New Jersey' : (d.state || ''));
     const url = d.maps_url || ('https://www.google.com/maps/search/Ugly+Donuts+Corn+Dogs+' + encodeURIComponent((d.name || '') + ' ' + (d.city || '')));
-    const photo = d.photo ? '<img src="' + imgUrl(d.photo, 1200) + '" alt="' + attrEscape(d.name || '') + '">' : '<div class="location-detail-photo-placeholder">' + (d.name || '') + '</div>';
+    const photo = d.photo ? '<img src="' + imgUrl(d.photo, 1200) + '" alt="' + attrEscape(d.name || '') + '">' : '<div class="location-detail-photo-placeholder">' + escapeHtml(d.name || '') + '</div>';
     let meta = '<div><strong>Type</strong>' + (d.store_type || '') + '</div>';
     if (d.address) meta += '<div><strong>Address</strong>' + escapeHtml(storeAddressText(d)) + '</div>';
     if (d.phone) meta += '<div><strong>Phone</strong><a href="tel:' + e164(d.phone).replace(/-/g, '') + '">' + escapeHtml(String(d.phone)) + '</a></div>';
     if (d.hours) meta += '<div><strong>Hours</strong>' + String(d.hours).replace(/\n/g, '<br>') + '</div>';
     return '<div class="location-detail"><div class="location-detail-photo">' + photo + '</div>' +
-      '<div class="location-detail-info"><div class="tag">' + tag + '</div><h2><a href="' + storeUrl + '">' + (d.name || '') + '</a></h2>' +
+      '<div class="location-detail-info"><div class="tag">' + tag + '</div><h2><a href="' + storeUrl + '">' + escapeHtml(d.name || '') + '</a></h2>' +
       '<div class="city">' + (d.city || '') + (d.state ? ', ' + d.state : '') + '</div>' +
       '<div class="location-detail-meta">' + meta + '</div>' +
       '<div class="location-detail-actions"><a href="' + storeUrl + '" class="btn btn-outline">Store Details</a>' +
@@ -971,6 +974,30 @@ console.log('[ok]   FAQ internal links + sitemap entry');
 
   const newUrls = [];
 
+  // Reserve hub and editorial titles before allocating fallbacks, regardless of file order.
+  const hubTitles = new Map();
+  for (const [ss, stores] of Object.entries(byState)) {
+    const state = stateName(stores[0].data.state);
+    const full = 'Korean Corn Dogs & Donuts in ' + state;
+    hubTitles.set(ss, uniqueTitle(full.length <= titleBudget ? full : state + ' Locations', 'Locations'));
+  }
+  for (const {slug} of items) {
+    const store = (GEO.stores || {})[slug];
+    if (store) usedTitles.add((store.title + titleSuffix).toLowerCase());
+  }
+
+  function storeTitle(d) {
+    const name = String(d.name).trim();
+    const city = String(d.city || '').trim();
+    const place = city && city.toLowerCase() !== name.toLowerCase() ? name + ', ' + city : name;
+    const region = d.state ? ', ' + d.state : '';
+    const local = place + region;
+    const full = local + ' | Korean Corn Dogs & Donuts';
+    const candidates = [full, local, name + region, city + region];
+    const phrase = candidates.find(t => t.length <= titleBudget && t !== region);
+    return uniqueTitle(phrase || place, 'Store', phrase === full ? local : '');
+  }
+
   // ---- store pages ----
   items.forEach(function (it) {
     const d = it.data, ss = stateSlug(d.state), sn = stateName(d.state);
@@ -1046,7 +1073,7 @@ console.log('[ok]   FAQ internal links + sitemap entry');
     };
 
     const page = fillShell({
-      title: geoStore ? escapeHtml(geoStore.title + ' | Ugly Donuts') : (d.name || '') + ' | Korean Corn Dogs &amp; Donuts in ' + escapeHtml(d.city || sn) + ' | Ugly Donuts',
+      title: attrEscape(geoStore ? geoStore.title + titleSuffix : storeTitle(d)),
       canonical: canonical,
       // Under 155 characters even with the longest address, so search results show it whole.
       description: geoStore ? metaDesc(geoStore.meta) : metaDesc('Ugly Donuts & Corn Dogs, ' + (storeAddressText(d) || ((d.city || sn) + ', ' + sn)) + '. Korean corn dogs and handmade donuts, fried to order in 100% avocado oil.'),
@@ -1088,7 +1115,7 @@ console.log('[ok]   FAQ internal links + sitemap entry');
       ]
     };
     const page = fillShell({
-      title: 'Korean Corn Dogs &amp; Donuts in ' + escapeHtml(sn) + ' | Ugly Donuts',
+      title: attrEscape(hubTitles.get(ss)),
       canonical: canonical,
       description: 'Ugly Donuts & Corn Dogs locations in ' + sn + '. Korean corn dogs made to order and handmade donuts, fresh at every store.',
       eyebrow: '<a href="/locations.html">Locations</a>',

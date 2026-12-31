@@ -836,7 +836,7 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       var titles = lookup ? JSON.parse(lookup.textContent) : {};
       if(titles[slug]) document.title = titles[slug];
       
-      var cover = d.cover ? '<div class="article-cover"><img' + arAttr(d.cover, 1200) + ' src="' + imgUrl(d.cover, 1200) + '" alt="' + (d.title||'') + '"></div>' : '';
+      var cover = d.cover ? '<div class="article-cover"><img' + arAttr(d.cover, 1200) + ' src="' + imgUrl(d.cover, 1200) + '" alt="' + escapeHtml(String(d.title||'')).replace(/"/g,'&quot;') + '"></div>' : '';
       var dateStr = formatDate(d.published_date);
       var category = d.category || 'Journal';
       var readTime = d.read_time || '';
@@ -847,8 +847,8 @@ a,button,input,select,textarea,label,summary,[role=button],[onclick]{touch-actio
       
       var html =
         '<div class="article-meta">' + metaParts.join('') + '</div>' +
-        '<h1 class="article-title">' + (d.title || 'Untitled') + '</h1>' +
-        (d.excerpt ? '<p class="article-excerpt">' + d.excerpt + '</p>' : '') +
+        '<h1 class="article-title">' + escapeHtml(String(d.title || 'Untitled')) + '</h1>' +
+        (d.excerpt ? '<p class="article-excerpt">' + escapeHtml(String(d.excerpt)) + '</p>' : '') +
         cover +
         '<div class="article-body">' + bodyHtml + '</div>';
       

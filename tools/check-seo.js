@@ -27,4 +27,7 @@ function scan(dir) {
 }
 scan('.');
 console.log('SEO checked', checked, 'passed', checked - failed, 'failed', failed);
-if (!checked || failed) process.exitCode = 1;
+if (!checked || failed) {
+  if (process.argv.includes("--warn-only")) console.warn("SEO warning — review the findings above.");
+  else process.exitCode = 1;
+}
